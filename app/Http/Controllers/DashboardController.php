@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Activity;
+use App\Models\Conversation;
+use App\Models\Lead;
+use App\Services\WhatsAppReceiver;
+use App\Support\Marketing;
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    public function index(Request $request, WhatsAppReceiver $receiver)
+    {
+        $context = Marketing::scope($request);
+        $leads = Lead::when($context['company'], fn ($q, $c) => $q->where('company_id', $c->id))->when($context['campaign'], fn ($q, $c) => $q->where('campaign_id', $c->id));
+        $conversations = Conversation::when($context['company'], fn ($q, $c) => $q->where('company_id', $c->id))->forCampaign($context['campaign']?->id);
+        $stats = ['Leads' => (clone $leads)->count(), 'Conversaciones activas' => (clone $conversations)->whereNotIn('status', ['closed', 'cerrada', 'resuelta'])->count(), 'Sin asignar' => (clone $leads)->whereNull('assigned_to')->count(), 'Convertidos' => (clone $leads)->where('status', 'convertido')->count()];
+        $recent = (clone $conversations)->with('lead')->latest('last_message_at')->limit(6)->get();
+        $stages = (clone $leads)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $top = $context['campaigns']->when($context['campaign'], fn ($list, $c) => $list->where('id', $c->id))->loadCount('leads')->sortByDesc('leads_count')->take(5);
+        $activity = Activity::when($context['company'], fn ($q, $c) => $q->where('company_id', $c->id))->when($context['campaign'], fn ($q, $c) => $q->where('campaign_id', $c->id))->latest()->limit(8)->get();
+
+        return view('marketing.dashboard', $context + compact('stats', 'recent', 'stages', 'top', 'activity') + ['tab' => $request->query('tab') === 'summary' ? 'summary' : 'channels', 'whatsapp' => $receiver->status($context['company'])]);
+    }
+}

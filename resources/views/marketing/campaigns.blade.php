@@ -1,0 +1,15 @@
+@extends('layouts.marketing')
+@section('title','Campañas')
+@section('content')
+@include('marketing.scope')
+<section class="m-view"><div class="m-page-head"><div><h1>Campañas</h1><p class="muted">Planea y da seguimiento a las campañas de la empresa seleccionada.</p></div>@if(auth()->user()->canManage())<a class="btn primary" href="{{ route('marketing.campaigns.create',$scope) }}"><x-icon name="plus" size="17" />Nueva campaña</a>@endif</div>
+<x-stats :items="$stats" />
+<section class="panel m-panel"><div class="panel-head m-panel-head"><h2>Lista de campañas</h2><span class="badge">{{ $items->total() }} campañas</span></div>
+@include('marketing.filters',['statuses'=>\App\Models\Campaign::STATUSES,'channelFilter'=>true,'placeholder'=>'Buscar campañas…'])
+<div class="table-wrap m-table-wrap"><table class="m-table"><thead><tr>@foreach(['Campaña','Empresa','Canales','Presupuesto','Estado','Leads','Fechas','Acciones'] as $label)<th scope="col">{{ $label }}</th>@endforeach</tr></thead><tbody>
+@forelse($items as $item)<tr><td><div class="m-cell-stack"><strong>{{ $item->name }}</strong><span class="muted small m-cell-note">{{ $item->objective?:'Sin objetivo registrado' }}</span>@if(count($item->meta_ad_ids??[]))<span class="badge purple">{{ count($item->meta_ad_ids) }} IDs de anuncios</span>@endif</div></td><td>{{ $item->company->name }}</td><td><div class="m-row-actions">@foreach(array_unique(array_filter(array_merge([$item->channel],$item->channels??[]))) as $key)<span class="badge blue">{{ \App\Support\Marketing::CHANNELS[$key]??$key }}</span>@endforeach</div></td><td>${{ number_format($item->budget,2) }}</td><td><x-badge :status="$item->status" :labels="\App\Models\Campaign::STATUSES" /></td><td>{{ $item->leads_count }}</td><td><div class="m-cell-stack small"><span>Inicio: {{ $item->start_date?->format('d/m/Y')??'—' }}</span><span class="muted">Fin: {{ $item->end_date?->format('d/m/Y')??'—' }}</span></div></td><td><div class="m-row-actions"><a class="btn" href="{{ route('marketing.leads.index',['company_id'=>$item->company_id,'campaign_id'=>$item->id]) }}">Leads</a><a class="btn" href="{{ route('marketing.conversations',['company_id'=>$item->company_id,'campaign_id'=>$item->id]) }}">Conversaciones</a>@if(auth()->user()->canManage())<a class="btn" href="{{ route('marketing.campaigns.edit',$item) }}">Editar</a><form method="post" action="{{ route('marketing.campaigns.toggle',$item) }}">@csrf @method('patch')<button class="btn" type="submit">{{ $item->status==='active'?'Pausar':'Activar' }}</button></form>@endif</div></td></tr>
+@empty<tr><td colspan="8" class="m-table-empty">Todavía no hay campañas con estos filtros.</td></tr>@endforelse
+</tbody></table></div>{{ $items->links('pagination.simple') }}</section>
+@if($items->isEmpty())<div class="m-notice"><x-icon name="campaign" /><div><strong>Tu próxima campaña empieza aquí</strong><p>Registra el objetivo, canal, fechas y presupuesto. La publicación en redes se habilitará cuando conectemos las cuentas.</p></div></div>@endif
+</section>
+@endsection

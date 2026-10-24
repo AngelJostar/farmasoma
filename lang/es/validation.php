@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'required' => 'El campo :attribute es obligatorio.',
+    'required_without' => 'Agrega :attribute cuando no hayas indicado :values.',
+    'string' => 'El campo :attribute debe ser texto.',
+    'integer' => 'El campo :attribute debe ser un identificador válido.',
+    'numeric' => 'El campo :attribute debe ser numérico.',
+    'boolean' => 'El campo :attribute debe indicar sí o no.',
+    'email' => 'Escribe un correo válido en :attribute.',
+    'url' => 'Escribe una URL válida que comience con http:// o https:// en :attribute.',
+    'unique' => 'El valor de :attribute ya está registrado.',
+    'exists' => 'Selecciona un valor válido para :attribute.',
+    'in' => 'Selecciona un valor válido para :attribute.',
+    'array' => 'El campo :attribute debe ser una lista.',
+    'regex' => 'El formato de :attribute no es válido.',
+    'alpha_dash' => 'Usa letras, números, guiones o guiones bajos en :attribute.',
+    'distinct' => 'Hay valores repetidos en :attribute.',
+    'confirmed' => 'La confirmación de :attribute no coincide.',
+    'date' => 'Escribe una fecha válida en :attribute.',
+    'date_format' => 'Usa el formato :format en :attribute.',
+    'after_or_equal' => 'La fecha :attribute debe ser igual o posterior a :date.',
+    'timezone' => 'Selecciona una zona horaria válida.',
+    'min' => ['numeric' => 'El campo :attribute debe ser al menos :min.', 'string' => 'El campo :attribute debe tener al menos :min caracteres.', 'array' => 'Selecciona al menos :min elementos en :attribute.'],
+    'max' => ['numeric' => 'El campo :attribute no puede superar :max.', 'string' => 'El campo :attribute no puede superar :max caracteres.', 'array' => 'El campo :attribute no puede tener más de :max elementos.'],
+    'attributes' => ['name' => 'nombre', 'username' => 'usuario', 'password' => 'contraseña', 'email' => 'correo', 'phone' => 'teléfono', 'company_id' => 'empresa', 'campaign_id' => 'campaña', 'assigned_to' => 'asesor', 'status' => 'estado', 'channel' => 'canal', 'channels' => 'canales', 'budget' => 'presupuesto', 'start_date' => 'fecha de inicio', 'end_date' => 'fecha de fin', 'meta_ad_ids' => 'IDs de anuncios', 'objective' => 'objetivo', 'website' => 'sitio web', 'workspace_name' => 'nombre del espacio', 'timezone' => 'zona horaria', 'from' => 'desde', 'to' => 'hasta', 'account_name' => 'nombre de la cuenta', 'account_identifier' => 'identificador de la cuenta', 'profile_url' => 'URL del perfil'],
+];

@@ -1,0 +1,172 @@
+:root { --blue: #2d7ed8; --navy: #0a1f44; --muted: #66738d; --line: #dbe2ee; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+svg.marketing-icon { display: inline-block; flex-shrink: 0; vertical-align: middle; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+:is(button, a, input, select, textarea):focus-visible { outline: 3px solid #6955e8; outline-offset: 3px; }
+.skip-link { position: fixed; top: -60px; left: 12px; z-index: 100; padding: 12px; border-radius: 6px; background: white; }
+.skip-link:focus { top: 12px; }
+.sas-app-shell { grid-template-columns: 222px minmax(0,1fr); }
+.sas-sidebar { display: flex; flex-direction: column; padding: 24px 14px 18px; }
+.farmasoma-brand { padding: 0 6px 25px; }
+.farmasoma-brand strong { color: var(--navy); font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: 23px; letter-spacing: -.4px; }
+.farmasoma-brand small { color: #8492a6; font-size: 7px; font-weight: 700; letter-spacing: .5px; }
+.workspace-label { display: flex; align-items: center; gap: 7px; color: #69758a; font-size: 8px; font-weight: 800; letter-spacing: .8px; padding: 6px 7px 16px; }
+.workspace-dot { width: 5px; height: 5px; border-radius: 50%; background: #6d4aff; }
+.sas-navigation { border: none; padding-top: 0; }
+.sas-nav-group { border: 1px solid #e7e1ff; }
+.sas-nav-group summary { padding: 4px 13px; font-size: 11px; }
+.sas-nav-link { display: flex; align-items: center; gap: 10px; min-height: 41px; padding-inline: 11px; font-size: 12px; }
+.sas-nav-link.is-active { color: #5743c6; border-color: #d6cdfd; }
+.sas-nav-link .marketing-icon { width: 17px; height: 17px; }
+.sidebar-bottom { margin-top: auto; padding-top: 32px; }
+.workspace-security { display: flex; gap: 10px; align-items: center; padding: 13px 7px; border-top: 1px solid #e9edf3; color: #718099; }
+.workspace-security strong { display: block; color: #5e6c81; font-size: 10px; font-weight: 600; }
+.workspace-security small { display: block; margin-top: 3px; font-size: 9px; }
+.website-link { display: flex; justify-content: space-between; padding: 12px 7px; font-size: 10px; color: #6d4aff; }
+.sas-topbar { min-height: 76px; padding: 12px 25px; gap: 15px; }
+.topbar-title-group { display: flex; align-items: center; gap: 12px; }
+.sas-eyebrow { color: #7a879c; letter-spacing: .9px; font-size: 9px; margin-bottom: 5px; }
+.sas-topbar h1 { font-size: 20px; color: #222846; letter-spacing: -.35px; }
+.sas-avatar { width: 35px; height: 35px; background: #eef0fb; color: #6553b7; font-size: 12px; }
+.account-copy strong, .account-copy small { display: block; }
+.account-copy strong { font-size: 12px; color: #34415a; }
+.account-copy small { font-size: 9px; color: #78859a; margin-top: 3px; }
+.sas-logout { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; margin-left: 14px; color: #5f6b80; }
+.sas-logout .marketing-icon { width: 15px; height: 15px; }
+.sas-view { min-height: calc(100vh - 120px); padding: 22px 24px; background: var(--sas-canvas); }
+.sas-page { display: flex; flex-direction: column; }
+.workspace-footer { display: flex; justify-content: space-between; gap: 16px; padding: 0 24px 16px; background: var(--sas-canvas); color: #8490a3; font-size: 9px; }
+.mobile-menu-toggle { display: none; }
+.sidebar-backdrop { display: none; }
+.loading-panel { display: flex; justify-content: center; align-items: center; min-height: 50vh; gap: 12px; color: #67758d; font-size: 14px; }
+.loading-spinner { width: 20px; height: 20px; border: 2px solid #e2dafa; border-top-color: #6955e8; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.load-error { max-width: 580px; margin: 80px auto; padding: 28px; border: 1px solid #e2e6ef; border-radius: 10px; background: white; }
+.load-error h2 { font-size: 19px; margin: 0 0 12px; }
+.load-error p { color: #68768f; font-size: 13px; line-height: 1.7; }
+.toast { position: fixed; bottom: 24px; right: 24px; z-index: 200; max-width: min(420px,calc(100vw - 32px)); padding: 14px 18px; border-radius: 8px; background: #172b44; color: white; box-shadow: 0 8px 32px #10244230; font-size: 13px; line-height: 1.5; opacity: 0; transform: translateY(12px); transition: opacity .18s,transform .18s; pointer-events: none; }
+.toast.is-visible { opacity: 1; transform: none; }
+.toast.is-error { background: #8d3344; }
+.leadflow { --green-600: #6955e8; --green-700: #5744ce; --green-100: #f1eeff; --shadow: none; }
+.leadflow .panel { box-shadow: none; }
+.leadflow .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 8px 13px; border: 1px solid #d7dcea; border-radius: 6px; background: white; color: #52617b; font-size: 12px; font-weight: 600; }
+.leadflow .btn.primary { background: #6955e8; color: white; border-color: #6955e8; }
+.leadflow .btn:hover { background: #f3f0ff; color: #5744ce; }
+.leadflow .btn.primary:hover { background: #5744ce; color: white; }
+.leadflow .btn:disabled { opacity: .55; }
+.leadflow .badge { display: inline-flex; align-items: center; border-radius: 5px; padding: 4px 7px; background: #f1eefc; color: #625684; font-size: 10px; }
+.leadflow .muted { color: #66738d; }
+.leadflow .small { font-size: 12px; }
+.marketing-view-stack { display: grid; gap: 18px; min-width: 0; }
+.leadflow .marketing-dashboard .marketing-company-carousel-track { align-items: stretch; }
+.leadflow .marketing-dashboard .marketing-favorite-card-wrap > button { height: 100%; }
+.leadflow .marketing-dashboard .marketing-favorite-star { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; }
+.leadflow .marketing-dashboard .marketing-favorite-star svg { fill: #e7a600; stroke: #e7a600; width: 15px; height: 15px; }
+.leadflow .marketing-dashboard .logo-circle { background: #e9e6fd; color: #6955e8; }
+.leadflow .marketing-dashboard .metric-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; }
+.leadflow .marketing-dashboard .check { width: 16px; height: 16px; right: auto; left: 7px; top: 7px; }
+.leadflow .marketing-dashboard .check svg { width: 12px; height: 12px; }
+.leadflow .marketing-dashboard .square-card { cursor: pointer; font: inherit; }
+.leadflow .marketing-dashboard .campaign-selector .card-row { display: flex; gap: 10px; overflow-x: auto; }
+.leadflow .marketing-dashboard .campaign-selector .square-card { flex-shrink: 0; }
+.leadflow .marketing-dashboard .marketing-dashboard-header { padding-bottom: 10px; }
+.leadflow .marketing-dashboard .marketing-dashboard-tabs { align-self: stretch; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-channel-card-top { display: grid; grid-template-columns: 40px minmax(0,1fr); align-items: start; column-gap: 11px; row-gap: 8px; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-channel-copy { grid-column: 2; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-channel-copy h3 { overflow-wrap: normal; word-break: normal; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-channel-status { grid-column: 1 / -1; justify-self: start; margin-left: 0; }
+.leadflow .marketing-dashboard .marketing-channel-status.is-ready { background: #f1eefc; color: #6955a8; }
+.leadflow .marketing-dashboard .marketing-channel-account { min-height: 26px; }
+.leadflow .marketing-dashboard .marketing-channel-dialog { width: min(540px,calc(100vw - 32px)); }
+.leadflow .marketing-dashboard .marketing-channel-dialog .marketing-dialog-heading button { width: 40px; height: 40px; flex-basis: 40px; }
+.leadflow .marketing-dashboard .marketing-channel-dialog .marketing-dialog-heading button svg { width: 20px; height: 20px; }
+.leadflow .marketing-dashboard .marketing-channel-dialog :is(input,select) { font-size: 14px; }
+.leadflow .marketing-dashboard .marketing-dialog-heading h2 { display: flex; align-items: center; gap: 11px; }
+.leadflow .marketing-dashboard .marketing-dialog-heading .marketing-channel-logo { display: grid; place-items: center; width: 37px; height: 37px; border-radius: 8px; color: #6955e8; background: #f1eeff; }
+.leadflow .marketing-dashboard .integration-steps { padding-left: 22px; color: #64718b; font-size: 12px; line-height: 1.9; }
+.leadflow .marketing-dashboard .integration-badge { display: inline-flex; padding: 5px 9px; border-radius: 5px; color: #967026; background: #fff6dd; font-size: 11px; }
+.leadflow .marketing-dashboard .inline-error:empty { display: none; }
+.leadflow .marketing-dashboard .inline-error { color: #a33648; font-size: 12px; }
+.leadflow .marketing-dashboard .marketing-company-picker .btn { white-space: nowrap; }
+.leadflow .marketing-dashboard .marketing-channel-search .marketing-icon { width: 16px; }
+.leadflow .marketing-dashboard .marketing-dashboard-empty { display: grid; place-items: center; min-height: 110px; gap: 8px; }
+.leadflow .marketing-dashboard .empty-symbol { color: #b9b3d3; }
+.leadflow .marketing-dashboard .detail-row { display: flex; justify-content: space-between; padding: 7px 0; }
+.leadflow .marketing-dashboard .metric-caption { font-size: 11px; color: #7b879d; }
+.leadflow .marketing-dashboard .registration-note { margin-top: 12px; color: #7b869c; font-size: 10px; }
+body:has(dialog[open]) { overflow: hidden; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-config-dialog { width: min(680px,calc(100vw - 32px)); }
+.whatsapp-status-region { min-height: 72px; }
+.whatsapp-status-region[aria-busy="true"] { opacity: .7; }
+.whatsapp-status-content { display: grid; gap: 18px; }
+.whatsapp-status-box { padding: 15px; border: 1px solid #f0dfb5; border-radius: 9px; background: #fffaf0; }
+.whatsapp-status-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.whatsapp-api-label { color: #7e8495; font-size: 11px; }
+.whatsapp-status-box small { display: block; color: #73778a; font-size: 11px; line-height: 1.6; }
+.whatsapp-status-box.is-ready { background: #f6f3ff; border-color: #e1d9fa; }
+.whatsapp-status-box.is-receiving { background: #f0faf6; border-color: #d2e9de; }
+.whatsapp-status-box.is-blocked { background: #fff5f4; border-color: #f0d7d4; }
+.leadflow .marketing-dashboard .whatsapp-status-box.is-blocked .integration-badge { color: #a6473e; background: #fbe4e1; }
+.whatsapp-capacity-notice { padding: 13px 15px; border: 1px solid #eadfbb; border-radius: 8px; background: #fffcf4; color: #8b713a; font-size: 12px; }
+.whatsapp-capacity-notice.is-blocked { border-color: #efd5d0; background: #fff8f7; color: #a14f44; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-capacity-notice p { margin: 6px 0 0; font-size: 12px; line-height: 1.6; }
+.leadflow .marketing-dashboard .whatsapp-status-box.is-ready .integration-badge { color: #6552ad; background: #ece6fc; }
+.leadflow .marketing-dashboard .whatsapp-status-box.is-receiving .integration-badge { color: #257150; background: #dcefe4; }
+.whatsapp-receipt-stats { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #e9eaf2; }
+.whatsapp-receipt-stats div { display: flex; flex-direction: column; gap: 5px; }
+.whatsapp-receipt-stats strong { color: #30374f; font-size: 19px; }
+.whatsapp-receipt-stats div:last-child strong { font-size: 12px; line-height: 1.6; }
+.whatsapp-receipt-stats span { color: #7b8498; font-size: 10px; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-config-dialog .whatsapp-receiver { margin: -7px 0 0; font-size: 11px; }
+.whatsapp-config-section h3 { margin: 0; color: #333d56; font-size: 13px; }
+.whatsapp-config-section p { line-height: 1.65; }
+.whatsapp-requirements { display: grid; grid-template-columns: 1fr 1fr; list-style: none; gap: 10px 16px; padding: 0; margin: 12px 0; }
+.whatsapp-requirements li { display: flex; gap: 8px; align-items: flex-start; color: #626b83; font-size: 11px; line-height: 1.5; }
+.whatsapp-requirements .marketing-icon { margin-top: 2px; color: #a1906c; }
+.whatsapp-requirements code { display: block; margin-top: 3px; font-size: 9px; color: #8b92a3; overflow-wrap: anywhere; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-config-dialog .whatsapp-secret-note { font-size: 11px; color: #7c8495; }
+.whatsapp-webhook { display: flex; gap: 8px; margin-top: 12px; }
+.whatsapp-webhook input { min-width: 0; flex: 1; padding: 10px; border: 1px solid #dfe3ed; border-radius: 6px; background: #fafbfe; color: #586581; font-size: 11px; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-config-dialog .whatsapp-webhook .btn { margin-top: 0; white-space: nowrap; }
+.whatsapp-public-details, .whatsapp-guide { border: 1px solid #e6e7ef; border-radius: 8px; padding: 12px 14px; }
+.whatsapp-public-details summary, .whatsapp-guide summary { color: #5b6380; font-size: 12px; font-weight: 600; cursor: pointer; }
+.whatsapp-public-details dl { display: grid; gap: 10px; margin: 16px 0 2px; font-size: 11px; }
+.whatsapp-public-details dl div { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+.whatsapp-public-details dt { color: #8a91a2; }
+.whatsapp-public-details dd { margin: 0; color: #626e84; overflow-wrap: anywhere; }
+.whatsapp-guide { margin: 18px 0; background: #fbfaff; }
+.whatsapp-guide .integration-steps { margin: 14px 0; }
+.whatsapp-guide .integration-steps li + li { margin-top: 9px; }
+.whatsapp-guide a { color: #6b56cc; text-decoration: underline; text-underline-offset: 3px; }
+.whatsapp-doc-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+html.sas-theme-core .leadflow .marketing-dashboard .whatsapp-guide p { font-size: 11px; line-height: 1.6; }
+@media (max-width: 1100px) { .sas-app-shell { grid-template-columns: 200px minmax(0,1fr); } .sas-view { padding: 16px; } .sas-topbar { padding-inline: 18px; } .farmasoma-brand strong { font-size: 21px; } }
+@media (max-width: 900px) {
+  .sas-app-shell { display: block; }
+  .sas-sidebar { position: fixed; z-index: 120; inset: 0 auto 0 0; width: 240px; height: 100dvh; transform: translateX(-100%); visibility: hidden; transition: transform .2s,visibility .2s; }
+  .sas-app-shell.mobile-open .sas-sidebar { transform: none; visibility: visible; }
+  .sas-app-shell.mobile-open .sidebar-backdrop { display: block; position: fixed; inset: 0; z-index: 110; border: 0; background: #17233b70; }
+  .sas-nav-list { grid-template-columns: 1fr; }
+  .mobile-menu-toggle { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid #dbe2ee; border-radius: 7px; background: white; color: #66738d; }
+  .sas-topbar h1 { font-size: 18px; }
+  .sas-logout { margin-left: 6px; }
+  .sas-logout span { display: none; }
+  .sas-logout { min-width: 36px; justify-content: center; }
+  .sas-logout .marketing-icon { width: 18px; height: 18px; }
+}
+@media (max-width: 560px) {
+  .sas-view { padding: 12px; }
+  .sas-topbar { padding: 12px; min-height: 70px; }
+  .sas-eyebrow { font-size: 8px; }
+  .account-copy { display: none; }
+  .workspace-footer { padding-inline: 12px; font-size: 8px; }
+  .leadflow .marketing-dashboard .marketing-channel-copy { flex-basis: calc(100% - 51px); }
+  .whatsapp-requirements { grid-template-columns: 1fr; }
+  .whatsapp-receipt-stats { grid-template-columns: 1fr 1fr; }
+  .whatsapp-receipt-stats div:last-child { grid-column: 1 / -1; }
+  .whatsapp-webhook { flex-direction: column; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
