@@ -2,6 +2,8 @@
 
 return [
     'app_id' => env('META_APP_ID'),
+    'access_token' => env('WHATSAPP_ACCESS_TOKEN'),
+    'api_version' => env('WHATSAPP_API_VERSION', 'v26.0'),
     'app_secret' => env('META_APP_SECRET'),
     'verify_token' => env('WHATSAPP_VERIFY_TOKEN'),
     'phone_number_id' => env('WHATSAPP_PHONE_NUMBER_ID'),

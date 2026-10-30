@@ -59,3 +59,5 @@ $privateDetails = "FARMASOMA - CONEXION WHATSAPP LARAVEL`r`n`r`nURL de devolucio
 Write-Output ('WEBHOOK_URL='+$publicUrl+'/api/webhooks/whatsapp')
 Write-Output 'Credenciales conservadas. Detalles privados en .env.webhook.txt.'
 if ($reuse) { Write-Output 'Se conservo el tunel que ya estaba activo.' } else { Write-Output 'Nuevo tunel temporal: actualiza esta URL en Meta.' }
+
+& (Join-Path $PSScriptRoot 'start-conversation-agent.ps1')

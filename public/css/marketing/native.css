@@ -1,2 +1,60 @@
 /* Blade pages retain the current Farmasoma design; these rules cover native forms and links. */
 [hidden]{display:none!important}button,select,input,textarea{font:inherit}.sas-account form{margin:0}.sas-nav-link{display:flex;align-items:center;gap:12px}.sas-nav-list{display:grid}.square-card,.conversation-item,.m-conversation-item{text-decoration:none;color:inherit}.sas-view>section,.sas-view>.marketing-dashboard{min-width:0}.sas-view>.panel{margin-bottom:18px}.sas-view>.m-view{margin-top:18px}.native-alert,.native-errors{border-radius:9px;padding:14px 18px;margin-bottom:18px;font-size:13px;line-height:1.6}.native-alert{background:#e5f6ee;color:#137152;border:1px solid #bee6d4}.native-errors{background:#fff0f0;color:#9f3333;border:1px solid #efcaca}.native-errors ul{margin:5px 0}.field-error{color:#b23838}.native-pagination{display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:18px;font-size:12px}.m-view form{margin-bottom:0}.m-view .m-filterbar>.m-field{flex:0 1 220px}.m-view .m-filterbar{align-items:end}.m-view .m-conversation-item{justify-content:flex-start;text-align:left}.m-view .m-message{overflow-wrap:anywhere}.marketing-favorite-card-wrap>form{margin:0}.marketing-dashboard .marketing-channel-dialog{max-height:90dvh;overflow:auto}.marketing-dashboard .marketing-channel-dialog .m-field{margin-bottom:12px}.m-view .m-search-field input{min-width:150px}.sas-view .campaign-selector{margin:18px 0}.marketing-overview .m-stats{margin:10px 0 18px}.marketing-dashboard-content .marketing-campaign-link{margin-top:18px}.leadflow .marketing-dashboard .marketing-channel-card[hidden]{display:none}.m-view .m-form-panel>h2{margin-bottom:22px}.m-conversation-list .m-conversation-item{width:100%}.m-field .input,.m-field .select{width:100%}.sas-view .marketing-favorites-panel{margin-bottom:18px}.marketing-overview-grid .conversation-item{border-bottom:1px solid #edf0f5}.m-conversation-list .m-conversation-item.is-selected{background:#f3efff}.m-view .m-field label{display:block}.marketing-channel-dialog .m-view .btn{margin-top:12px}@media(max-width:600px){.native-pagination{justify-content:space-between;gap:8px}.m-page-head{flex-wrap:wrap}.m-view .m-filterbar>.m-field{flex:1 1 100%}}
+
+.marketing-create-dialog{box-sizing:border-box;width:min(800px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:26px;border:1px solid #dbe2ee;border-radius:14px;background:#fff;color:#18233b;box-shadow:0 24px 80px rgba(24,35,59,.22);font-family:inherit;overflow-y:auto;overscroll-behavior:contain}
+.marketing-create-dialog::backdrop{background:rgba(24,35,59,.42)}
+.marketing-create-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.marketing-create-heading h2{font-size:22px;letter-spacing:-.025em}
+.marketing-create-heading p{margin:6px 0 0;font-size:13px;line-height:1.5}
+.marketing-create-heading>.btn{flex-shrink:0;min-width:36px;padding:8px}
+.marketing-create-dialog [aria-invalid="true"]{border-color:#b23838}
+body:has(.marketing-create-dialog[open]){overflow:hidden}
+@media(max-width:600px){.marketing-create-dialog{padding:20px}.marketing-create-dialog .m-form-grid{grid-template-columns:1fr;gap:16px}}
+
+/* Compact counters share the inbox heading. */
+.m-conversations-view .m-inbox-heading{padding:12px 16px;gap:10px;flex-wrap:wrap;min-height:64px}
+.m-conversations-view .m-inbox-heading > h2{font-size:14px;line-height:1.4}
+.m-conversations-view .m-inbox-counters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-left:auto}
+.m-conversations-view .m-inbox-counter{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:5px 7px;border-radius:7px;color:#7054c8;background:#f1edff;outline-offset:3px}
+.m-conversations-view .m-inbox-counter:nth-child(2){color:#2f73bb;background:#eaf3ff}
+.m-conversations-view .m-inbox-counter:nth-child(3){color:#138568;background:#e6f5ef}
+.m-conversations-view .m-inbox-counter:nth-child(4){color:#aa781c;background:#fff5df}
+.m-conversations-view .m-inbox-counter > svg{flex-shrink:0}
+.m-conversations-view .m-inbox-counter > strong{font-size:13px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.m-conversations-view .m-inbox-counter:focus-visible{outline:2px solid #8d72e8}
+.m-conversations-view .m-inbox-counter-tooltip{position:absolute;z-index:10;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:220px;padding:7px 10px;border-radius:6px;background:#18233b;color:#fff;box-shadow:0 4px 12px #18233b26;font-size:11px;font-weight:400;line-height:1.4;visibility:hidden;opacity:0;pointer-events:none}
+.m-conversations-view .m-inbox-counter:last-child .m-inbox-counter-tooltip{left:auto;right:0;transform:none}
+.m-conversations-view .m-inbox-counter:hover .m-inbox-counter-tooltip,.m-conversations-view .m-inbox-counter:focus .m-inbox-counter-tooltip{visibility:visible;opacity:1}
+@media(max-width:600px){.m-conversations-view .m-inbox-heading{padding:12px;gap:8px}.m-conversations-view .m-inbox-counters{gap:4px}.m-conversations-view .m-inbox-counter{padding:5px;gap:4px}}
+
+/* Conversation campaign filters use a single compact row. */
+.sas-view .campaign-selector.campaign-selector-compact{display:flex;align-items:center;gap:16px;padding:10px 14px;margin:12px 0}
+.campaign-selector.campaign-selector-compact > h2{margin:0;max-width:40%;font-size:14px;line-height:1.4}
+.campaign-selector.campaign-selector-compact > .card-row{flex:1;min-width:0;gap:8px}
+.campaign-selector.campaign-selector-compact .square-card{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-width:0;min-height:36px;padding:6px 10px;gap:7px;white-space:nowrap}
+.campaign-selector.campaign-selector-compact .square-card strong{font-size:12px;line-height:1.3}
+.campaign-selector.campaign-selector-compact .metric-icon{width:22px;height:22px;flex-shrink:0}
+.campaign-selector.campaign-selector-compact .metric-icon svg{width:14px;height:14px}
+@media(max-width:600px){.sas-view .campaign-selector.campaign-selector-compact{align-items:stretch;flex-direction:column;gap:8px}.campaign-selector.campaign-selector-compact > h2{max-width:none}.campaign-selector.campaign-selector-compact > .card-row{flex:auto}}
+
+.campaign-create-dialog{width:min(900px,calc(100vw - 32px))}
+.campaign-create-dialog .m-form-grid{gap:16px 20px}
+.campaign-create-dialog .m-textarea{min-height:72px;height:80px}
+.campaign-create-dialog .m-form-actions{position:sticky;bottom:-26px;padding:16px 0 0;background:#fff;box-shadow:0 -10px 12px #fff}
+@media(max-width:600px){.campaign-create-dialog .m-form-actions{bottom:-20px}}
+
+/* Conversation actions stay alongside the compact campaign filters. */
+.campaign-selector-compact .conversation-scope-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto;margin-left:auto}
+.campaign-selector-compact .conversation-scope-actions > .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:8px;color:var(--sas-ink,#18233b);font-size:12px;font-weight:650;line-height:1.3;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.sas-view .campaign-selector.campaign-selector-compact{flex-wrap:wrap}.campaign-selector-compact .conversation-scope-actions{justify-content:flex-end}}
+@media(max-width:600px){.campaign-selector-compact .conversation-scope-actions{margin-left:0;flex-wrap:wrap}.campaign-selector-compact .conversation-scope-actions > .btn{flex:1 1 auto}}
+
+/* Contact and conversation details share one compact header. */
+.m-conversations-view .m-conversation-header{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr) auto;align-items:center;gap:16px;padding:14px 18px}
+.m-conversations-view .m-conversation-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-width:0;margin:0}
+.m-conversations-view .m-conversation-summary > div{min-width:0}
+.m-conversations-view .m-conversation-summary dt{margin:0 0 4px;color:var(--sas-muted,#73809a);font-size:11px;line-height:1.4}
+.m-conversations-view .m-conversation-summary dd{margin:0;font-size:12px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.m-conversations-view .m-conversation-channel{justify-self:end;white-space:nowrap}
+@media(max-width:1200px){.m-conversations-view .m-conversation-header{grid-template-columns:minmax(0,1fr) auto;gap:12px}.m-conversations-view .m-conversation-summary{grid-column:1/-1;grid-row:2;gap:12px}.m-conversations-view .m-conversation-channel{grid-column:2;grid-row:1}}
+@media(max-width:480px){.m-conversations-view .m-conversation-header{padding:14px}.m-conversations-view .m-conversation-summary{grid-template-columns:1fr;gap:8px}.m-conversations-view .m-conversation-summary > div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px}.m-conversations-view .m-conversation-summary dt{margin:0}}

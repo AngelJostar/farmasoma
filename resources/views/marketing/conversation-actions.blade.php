@@ -1,0 +1,1 @@
+<div class="conversation-scope-actions" role="group" aria-label="Acciones de conversaciones"><a class="btn" href="{{ route('marketing.conversations',array_merge($scope,['conversation'=>$selected?->id,'q'=>request('q')])) }}">Actualizar</a></div>

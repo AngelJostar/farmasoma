@@ -4,10 +4,44 @@ use App\Support\WebhookBoundary;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 
-// Dedicated PHP entry point: no page, login, static asset or other API is exposed.
+// Dedicated entry point: only the approved static privacy notice and WhatsApp webhook are public.
 ini_set('display_errors', '0');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+
+// Serve one fixed document without booting Laravel or exposing a directory.
+$target = $_SERVER['REQUEST_URI'] ?? '';
+$method = $_SERVER['REQUEST_METHOD'] ?? '';
+if (explode('?', $target, 2)[0] === '/aviso-de-privacidad' && ! str_contains($target, '#')) {
+    if (! in_array($method, ['GET', 'HEAD'], true)) {
+        http_response_code(405);
+        header('Allow: GET, HEAD');
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['error' => 'Método no permitido.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $document = __DIR__.'/entregables/aviso-privacidad/aviso-de-privacidad.html';
+    if (! is_readable($document)) {
+        http_response_code(503);
+        header('Content-Type: text/plain; charset=utf-8');
+        if ($method === 'GET') {
+            echo 'Aviso de privacidad temporalmente no disponible.';
+        }
+        exit;
+    }
+
+    header('Content-Type: text/html; charset=utf-8');
+    // Preserve the approved document and visible privacy contact through Cloudflare.
+    header('Cache-Control: no-store, no-transform');
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'");
+    header('Referrer-Policy: no-referrer');
+    header('Content-Length: '.filesize($document));
+    if ($method === 'GET') {
+        readfile($document);
+    }
+    exit;
+}
 
 require __DIR__.'/app/Support/WebhookBoundary.php';
 
@@ -36,6 +70,17 @@ try {
     $_SERVER['HTTP_ACCEPT'] = 'application/json';
     $request = Request::capture();
     $response = $kernel->handle($request);
+    // Record delivery results without request URLs, credentials, senders, or message contents.
+    $delivery = ['method' => $method, 'status' => $response->getStatusCode()];
+    if ($method === 'POST' && $response->getStatusCode() === 200) {
+        $result = json_decode($response->getContent(), true);
+        foreach (['received', 'duplicates', 'ignored'] as $count) {
+            if (is_array($result) && isset($result[$count]) && is_int($result[$count])) {
+                $delivery[$count] = $result[$count];
+            }
+        }
+    }
+    error_log('Farmasoma webhook result: '.json_encode($delivery), 4);
     $response->headers->set('Cache-Control', 'no-store');
     $response->send();
     $kernel->terminate($request, $response);

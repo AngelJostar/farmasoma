@@ -64,3 +64,10 @@
     .marketing-favorite-card-wrap { flex-basis: 136px; width: 136px; }
     .marketing-company-row-actions { flex-wrap: wrap; white-space: normal; }
 }
+
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-favorite-card.marketing-favorites-toggle { font: inherit; cursor: pointer; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-favorite-card.marketing-favorites-toggle[aria-pressed="true"] { border-color: #cb961c; background: #fff9e8; box-shadow: inset 0 0 0 1px #cb961c; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-favorites-toggle[aria-pressed="true"] .metric-icon { background: #fff0bd; color: #976600; }
+html.sas-theme-core .leadflow .marketing-dashboard .marketing-favorites-toggle:focus-visible { outline: 3px solid #a08af2; outline-offset: 3px; }
+html.sas-theme-core .leadflow .marketing-dashboard [data-is-favorite="0"] .marketing-favorite-star { color: #81909e; }
+html.sas-theme-core .leadflow .marketing-dashboard [data-is-favorite="0"] .marketing-favorite-star svg { fill: none; stroke: currentColor; }

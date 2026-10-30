@@ -33,12 +33,21 @@
         <a href="#contacto">Contacto</a>
       </nav>
 
+      @auth
+      <a class="profile-button" href="{{ route('marketing.dashboard') }}" aria-label="Entrar al panel" title="Entrar al panel">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+      </a>
+      @else
       <button class="profile-button" type="button" aria-label="Iniciar sesión" title="Iniciar sesión" aria-haspopup="dialog" aria-controls="login-dialog" data-open-login>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="3.5"></circle>
           <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
         </svg>
       </button>
+      @endauth
     </header>
 
     <main>
@@ -492,6 +501,7 @@
       </section>
     </main>
 
+    @guest
     <dialog class="login-dialog" id="login-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-intro">
       <div class="login-dialog-content">
         <button class="dialog-close" type="button" aria-label="Cerrar inicio de sesión" data-close-login>
@@ -528,6 +538,7 @@
         </form>
       </div>
     </dialog>
+    @endguest
 
     <script src="{{ asset('js/website.js') }}" defer></script>
     <script src="{{ asset('js/access.js') }}" defer></script>

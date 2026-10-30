@@ -61,6 +61,7 @@ class FarmasomaTest extends TestCase
 
     public function test_login_attempts_are_rate_limited(): void
     {
+        $this->freezeTime();
         for ($i = 0; $i < 5; $i++) {
             $this->post('/login', ['username' => 'wrong', 'password' => 'wrong']);
         }
@@ -75,7 +76,7 @@ class FarmasomaTest extends TestCase
         $conversation = Conversation::create(['company_id' => $company->id, 'campaign_id' => $campaign->id, 'lead_id' => $lead->id, 'contact_name' => 'Cliente real', 'last_message_at' => now()]);
         Message::create(['conversation_id' => $conversation->id, 'campaign_id' => $campaign->id, 'body' => 'Hola Farmasoma', 'sent_at' => now(), 'received_at' => now()]);
         $this->actingAs($this->admin());
-        foreach (['/marketing', '/marketing?tab=summary', '/marketing/companies', '/marketing/companies/create', '/marketing/companies/'.$company->id.'/edit', '/marketing/campaigns', '/marketing/campaigns/create', '/marketing/campaigns/'.$campaign->id.'/edit', '/marketing/leads', '/marketing/leads/create', '/marketing/leads/'.$lead->id, '/marketing/leads/'.$lead->id.'/edit', '/marketing/conversations', '/marketing/conversations?conversation='.$conversation->id, '/marketing/reports', '/marketing/users', '/marketing/users/create', '/marketing/settings'] as $url) {
+        foreach (['/marketing', '/marketing?tab=summary', '/marketing/companies', '/marketing?tab=general&create_company=1', '/marketing/companies/'.$company->id.'/edit', '/marketing/campaigns', '/marketing/campaigns/create', '/marketing/campaigns/'.$campaign->id.'/edit', '/marketing/leads', '/marketing/leads/create', '/marketing/leads/'.$lead->id, '/marketing/leads/'.$lead->id.'/edit', '/marketing/conversations', '/marketing/conversations?conversation='.$conversation->id, '/marketing/reports', '/marketing/users', '/marketing/users/create', '/marketing/settings'] as $url) {
             $this->get($url)->assertOk();
         }
     }

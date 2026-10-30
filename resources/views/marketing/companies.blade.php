@@ -2,7 +2,7 @@
 @section('title','Empresas')
 @section('content')
 @include('marketing.scope')
-<section class="m-view"><div class="m-page-head"><div><h1>Empresas</h1><p class="muted">Administra las empresas y sus espacios de marketing.</p></div>@if(auth()->user()->canManage())<a class="btn primary" href="{{ route('marketing.companies.create') }}"><x-icon name="plus" size="17" />Nueva empresa</a>@endif</div>
+<section class="m-view"><div class="m-page-head"><div><h1>Empresas</h1><p class="muted">Administra las empresas y sus espacios de marketing.</p></div>@if(auth()->user()->canManage())<a class="btn primary" href="{{ route('marketing.companies.create',$scope) }}"><x-icon name="plus" size="17" />Nueva empresa</a>@endif</div>
 <x-stats :items="$stats" />
 <section class="panel m-panel"><div class="panel-head m-panel-head"><h2>Empresas registradas</h2><span class="badge">{{ $items->total() }} empresas</span></div>
 @include('marketing.filters',['statuses'=>\App\Models\Company::STATUSES,'placeholder'=>'Buscar empresas…'])

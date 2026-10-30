@@ -15,9 +15,9 @@ class SetAccount extends Command
     public function handle(): int
     {
         $username = Str::lower(trim($this->argument('username')));
-        $password = $this->option('password') ?: $this->secret('Nueva contraseña (mínimo 12 caracteres)');
-        if (! preg_match('/^[a-z0-9_-]{1,160}$/', $username) || strlen($password ?? '') < 12 || ! isset(User::ROLES[$this->option('role')])) {
-            $this->error('Revisa usuario, rol y longitud de la contraseña.');
+        $password = $this->option('password') ?: $this->secret('Nueva contraseña (mínimo '.User::MIN_PASSWORD_LENGTH.' caracteres)');
+        if (! preg_match('/^[a-z0-9_-]{1,160}$/', $username) || mb_strlen($password ?? '') < User::MIN_PASSWORD_LENGTH || ! isset(User::ROLES[$this->option('role')])) {
+            $this->error('Revisa usuario y rol. La contraseña debe tener al menos '.User::MIN_PASSWORD_LENGTH.' caracteres.');
 
             return self::FAILURE;
         }

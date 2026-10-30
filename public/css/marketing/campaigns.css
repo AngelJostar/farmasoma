@@ -1,0 +1,61 @@
+.leadflow .m-campaign-status{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #f0c7c2;border-radius:5px;background:#fff0ed;color:#a32d25;font-size:11px;font-weight:600;line-height:1.25;white-space:nowrap}
+.leadflow .m-campaign-status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+.leadflow .m-campaign-status[data-campaign-status="active"]{border-color:#b5dfc8;background:#eaf8ef;color:#167247}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card{background:#fff9f8;border-color:#edc8c4}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card .metric-icon{background:#fff0ed;color:#a32d25}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card[data-campaign-status="active"]{background:#f4fbf6;border-color:#b5dfc8}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card[data-campaign-status="active"] .metric-icon{background:#eaf8ef;color:#167247}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card.active{border-color:#bb4439;box-shadow:inset 0 0 0 1px #bb4439}
+html.sas-theme-core .leadflow .campaign-selector .square-card.m-campaign-card.active[data-campaign-status="active"]{border-color:#168052;box-shadow:inset 0 0 0 1px #168052}
+.leadflow .m-campaign-navigation{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+.leadflow .m-campaign-navigation .btn{display:inline-flex;align-items:center;gap:7px}
+.leadflow .m-campaign-navigation .btn.is-current{color:#6547bd;background:#f1edff;border-color:#d8cdf7;font-weight:650}
+.leadflow .m-campaign-history-count{display:inline-flex;justify-content:center;min-width:20px;padding:2px 5px;background:#f0f2f6;border-radius:4px;color:#61708a;font-size:11px}
+.leadflow .m-campaign-row-actions .m-campaign-finish{border-color:#edc8c4;color:#a32d25;background:#fff8f6}
+.m-campaign-finish-dialog{width:min(500px,calc(100vw - 32px))}
+.m-campaign-finish-dialog .marketing-create-heading p{margin:4px 0 0;overflow-wrap:anywhere}
+.m-campaign-finish-dialog p{font-size:13px;line-height:1.6;margin:0}
+.leadflow .m-campaign-finish-dialog .m-campaign-finish-confirm{color:#fff;background:#b42318;border-color:#b42318}
+.leadflow .m-campaign-finish-dialog .m-campaign-finish-confirm:hover{background:#912018;border-color:#912018}
+.m-campaign-finish-dialog .m-form-actions{margin-top:0}
+
+.m-campaigns-workspace.sas-view>.marketing-favorites-panel{padding:10px 12px;margin-bottom:10px}
+.m-campaigns-workspace .marketing-company-carousel-track{gap:8px}
+.m-campaigns-workspace .marketing-favorite-card,.m-campaigns-workspace .marketing-favorite-card-wrap{flex:0 0 176px;width:176px;min-height:88px}
+.m-campaigns-workspace .marketing-favorite-card{grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;justify-items:start;gap:3px 8px;padding:10px 24px 8px 10px;text-align:left}
+.m-campaigns-workspace .marketing-favorite-card .logo-circle{grid-column:1;grid-row:1 / span 2;width:28px;height:28px;font-size:11px}
+.m-campaigns-workspace .marketing-favorite-card strong{grid-column:2;font-size:12px;line-height:1.2}
+.m-campaigns-workspace .marketing-favorite-card .status-dot{grid-column:2;gap:4px;font-size:10px;line-height:1.2}
+.m-campaigns-workspace .marketing-favorite-card .status-dot::before{width:5px;height:5px}
+.m-campaigns-workspace .marketing-favorite-card .muted{grid-column:1 / -1;font-size:10px;line-height:1.2;margin-top:2px}
+.m-campaigns-workspace .marketing-favorite-card-wrap .check{top:5px;left:5px;width:14px;height:14px}
+.m-campaigns-workspace .marketing-favorite-card-wrap .check svg{width:11px;height:11px}
+.m-campaigns-workspace .marketing-favorite-card.marketing-favorite-command{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:10px 8px;text-align:center;gap:5px}
+.m-campaigns-workspace .marketing-favorites-toggle{font:inherit;cursor:pointer}
+.m-campaigns-workspace .marketing-favorites-toggle[aria-pressed="true"]{border-color:#cb961c;background:#fff9e8;box-shadow:inset 0 0 0 1px #cb961c}
+.m-campaigns-workspace .marketing-favorites-toggle[aria-pressed="true"] .metric-icon{background:#fff0bd;color:#976600}
+.m-campaigns-workspace [data-is-favorite="0"] .marketing-favorite-star{color:#81909e}
+.m-campaigns-workspace .marketing-favorite-command .metric-icon{width:28px;height:28px}
+.m-campaigns-workspace .marketing-favorite-command .metric-icon svg{width:17px;height:17px}
+.m-campaigns-workspace .marketing-favorite-empty{min-height:88px}
+.m-campaigns-workspace.sas-view>.campaign-selector{padding:10px 12px;margin:10px 0}
+.m-campaigns-workspace .campaign-selector>h2{margin:0 0 7px;font-size:13px;line-height:1.3}
+.m-campaigns-workspace .campaign-selector .card-row{gap:8px}
+.m-campaigns-workspace .campaign-selector .square-card{flex:0 0 176px;width:176px;min-height:66px;grid-template-columns:26px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;justify-items:start;gap:4px 8px;padding:8px 10px;text-align:left}
+.m-campaigns-workspace .campaign-selector .metric-icon{grid-row:1 / span 2;width:26px;height:26px}
+.m-campaigns-workspace .campaign-selector .metric-icon svg{width:16px;height:16px}
+.m-campaigns-workspace .campaign-selector .square-card strong{grid-column:2;min-width:0;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+.m-campaigns-workspace .campaign-selector .m-campaign-status{grid-column:2;padding:2px 5px;font-size:10px}
+.m-campaigns-workspace.sas-view>.m-campaigns-view{margin-top:10px;gap:10px}
+.m-campaigns-workspace .m-campaign-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.m-campaigns-workspace .m-campaign-navigation{margin-bottom:0}
+.m-campaigns-workspace .m-stats{gap:10px}
+.m-campaigns-workspace .m-view .m-stat{min-height:64px;padding:10px 12px;gap:10px}
+.m-campaigns-workspace .m-stat-icon{width:32px;height:32px;border-radius:8px}
+.m-campaigns-workspace .m-stat-icon svg{width:18px;height:18px}
+.m-campaigns-workspace .m-stat>div{gap:3px}
+.m-campaigns-workspace .m-stat strong{font-size:21px}
+.m-campaigns-workspace .m-stat .small{font-size:11px;line-height:1.2}
+.m-campaigns-workspace .m-campaigns-view .m-panel-head{padding:12px 16px}
+.m-campaigns-workspace .m-campaigns-view .m-filterbar{padding:12px 16px;gap:8px}
+@media(max-width:600px){.m-campaigns-workspace.sas-view>.marketing-favorites-panel,.m-campaigns-workspace.sas-view>.campaign-selector{padding:8px}.m-campaigns-workspace .m-stats{gap:8px}.m-campaigns-workspace .m-view .m-stat{padding:10px;gap:8px}.m-campaigns-workspace .m-campaign-toolbar>.btn{margin-left:auto}}

@@ -25,7 +25,10 @@ class CompanyController extends Controller
     {
         abort_unless($request->user()->canManage(), 403);
 
-        return view('marketing.form', Marketing::scope($request) + ['entity' => new Company(['status' => 'active']), 'kind' => 'companies']);
+        $context = Marketing::scope($request);
+        $request->session()->keep(['errors', '_old_input']);
+
+        return redirect()->route('marketing.dashboard', $context['scope'] + ['tab' => 'general', 'create_company' => 1]);
     }
 
     public function edit(Request $request, Company $company)
@@ -48,14 +51,29 @@ class CompanyController extends Controller
     private function save(Request $request, Company $company)
     {
         abort_unless($request->user()->canManage(), 403);
-        $data = $request->validate(['name' => ['required', 'string', 'max:200', Rule::unique('companies')->ignore($company->id)], 'industry' => ['nullable', 'string', 'max:200'], 'website' => ['nullable', 'url:http,https', 'max:255'], 'contact_name' => ['nullable', 'string', 'max:200'], 'email' => ['nullable', 'email', 'max:255'], 'phone' => ['nullable', 'string', 'max:80'], 'status' => ['required', Rule::in(array_keys(Company::STATUSES))], 'is_favorite' => ['nullable', 'boolean']]);
+        $creating = ! $company->exists;
+        $website = $request->input('website');
+        if (is_string($website)) {
+            $website = trim($website);
+            if ($website !== '' && ! preg_match('/^[a-z][a-z0-9+.-]*:/i', $website)) {
+                $website = 'https://'.$website;
+            }
+            $request->merge(['website' => $website === '' ? null : $website]);
+        }
+
+        $data = $request->validate(['name' => ['required', 'string', 'max:200', Rule::unique('companies')->ignore($company->id)], 'industry' => ['nullable', 'string', 'max:200'], 'website' => ['nullable', 'string', 'url:http,https', 'max:255'], 'contact_name' => ['nullable', 'string', 'max:200'], 'email' => ['nullable', 'email', 'max:255'], 'phone' => ['nullable', 'string', 'max:80'], 'status' => ['required', Rule::in(array_keys(Company::STATUSES))], 'is_favorite' => ['nullable', 'boolean']]);
         $data['is_favorite'] = $request->boolean('is_favorite');
         DB::transaction(function () use ($company, $data) {
             $company->fill($data)->save();
             Marketing::activity('companies', 'Empresa guardada: '.$company->name, $company);
         });
 
-        return redirect()->route('marketing.companies.index', ['company_id' => $company->id, 'campaign_id' => 'all'])->with('status', 'Empresa guardada correctamente.');
+        $redirect = route('marketing.dashboard', ['company_id' => $company->id, 'campaign_id' => 'all', 'tab' => 'general']);
+        if ($request->expectsJson()) {
+            return response()->json(['redirect' => $redirect], $creating ? 201 : 200);
+        }
+
+        return redirect()->to($redirect)->with('status', 'Empresa guardada correctamente.');
     }
 
     public function toggle(Request $request, Company $company)

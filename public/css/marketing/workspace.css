@@ -1,0 +1,98 @@
+/* Consistent, quiet navigation for the six marketing workspaces. */
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) {
+    --marketing-accent: #6955e8;
+    --marketing-accent-soft: #f1eeff;
+    --marketing-border: #e5e8f3;
+    --marketing-ink: #222846;
+    --marketing-muted: #63708c;
+    gap: 16px;
+    align-content: start;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorites-panel {
+    padding: 14px 16px 12px;
+    margin: 0;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) :is(.marketing-favorite-card, .marketing-favorite-card-wrap) {
+    min-height: 112px;
+    flex-basis: 138px;
+    width: 138px;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorite-card-wrap > .marketing-favorite-card { width: 100%; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorites-toggle {
+    display: grid;
+    font: inherit;
+    cursor: pointer;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorites-toggle[aria-pressed="true"] {
+    border-color: #d8b45b;
+    background: #fffbef;
+    box-shadow: inset 0 0 0 1px #d8b45b;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorites-toggle[aria-pressed="true"] .metric-icon { color: #956a13; background: #fff1c7; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) [data-is-favorite="0"] .marketing-favorite-star { color: #8d95ad; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) [data-is-favorite="0"] .marketing-favorite-star svg { fill: none; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-workspace-panel {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--marketing-border);
+    border-radius: 9px;
+    background: #faf9ff;
+    box-shadow: none;
+}
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-header { min-height: 46px; gap: 12px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-tabs a { padding: 11px 18px; min-height: 46px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-settings-nav { min-height: 43px; margin: 0; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-settings-nav a { min-height: 31px; white-space: nowrap; }
+html.sas-theme-core .marketing-unified .marketing-unified-content { min-width: 0; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-view { gap: 14px; margin: 0; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) :is(.m-panel, .m-form-panel) { border-color: var(--marketing-border); border-radius: 8px; box-shadow: none; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) :is(.m-panel-head, .m-filterbar) { padding: 14px 16px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-panel-head h2 { font-size: 14px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-view .m-stat { min-height: 82px; padding: 14px; gap: 12px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-stat-icon { width: 36px; height: 36px; border-radius: 8px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-stat strong { font-size: 23px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-stat > div { gap: 4px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-table th { background: #f8f7fc; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) :is(.m-notice, .m-context-note) { font-size: 12px; line-height: 1.6; }
+html.sas-theme-core .marketing-unified .campaign-selector { min-width: 0; padding: 12px 14px; margin: 0; border: 1px solid var(--marketing-border); border-radius: 8px; box-shadow: none; }
+html.sas-theme-core .marketing-unified .campaign-selector > h2 { font-size: 12px; color: var(--marketing-muted); margin: 0 0 9px; }
+html.sas-theme-core .marketing-unified .campaign-selector .card-row { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; padding: 1px; }
+html.sas-theme-core .marketing-unified .campaign-selector .square-card { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; width: auto; flex: 0 0 auto; min-height: 38px; padding: 7px 12px; border-radius: 6px; }
+html.sas-theme-core .marketing-unified .campaign-selector .square-card strong { font-size: 11px; }
+html.sas-theme-core .marketing-unified .campaign-selector .metric-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+html.sas-theme-core .marketing-unified .campaign-selector .metric-icon svg { width: 15px; height: 15px; }
+html.sas-theme-core .marketing-unified .campaign-selector .m-campaign-status { padding: 2px 5px; font-size: 10px; }
+html.sas-theme-core .marketing-unified :is(.m-panel, .m-stats, .m-notice, .m-form-panel, .m-form-actions)[id] { scroll-margin-top: 24px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) :is(a, button) { transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .btn.m-campaign-finish { color: #a32d25; border-color: #edc8c4; background: #fff8f6; }
+@media (max-width: 900px) {
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-header { flex-wrap: wrap; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-tabs { flex-basis: 100%; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-actions { margin-bottom: 10px; }
+}
+@media (max-width: 600px) {
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-workspace-panel { padding: 12px; gap: 12px; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-dashboard-tabs a { padding: 10px 12px; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-settings-nav { flex-wrap: nowrap; overflow-x: auto; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-settings-nav a { flex: 0 0 auto; }
+    html.sas-theme-core .marketing-unified .m-filterbar > .select { width: 100%; }
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) *,
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) *::before,
+    html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) *::after { transition: none; animation: none; scroll-behavior: auto; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+html.sas-theme-core .leadflow.marketing-unified .m-campaign-finish-dialog .btn.m-campaign-finish-confirm { color:#fff; background:#b42318; border-color:#b42318; }
+html.sas-theme-core .leadflow.marketing-unified .m-campaign-finish-dialog .btn.m-campaign-finish-confirm:hover { background:#912018; border-color:#912018; }
+html.sas-theme-core .leadflow.marketing-unified .campaign-selector .square-card.active:not(.m-campaign-card) { color:var(--marketing-accent); border-color:var(--marketing-accent); background:var(--marketing-accent-soft); box-shadow:inset 0 0 0 1px var(--marketing-accent); }
+html.sas-theme-core .leadflow.marketing-unified .m-context-note { margin:0; color:var(--marketing-muted); }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .marketing-favorite-card .logo-circle { background:#e9e6fd; color:#6955e8; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) [data-is-favorite="1"] .marketing-favorite-star svg { fill:#e7a600; stroke:#e7a600; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-stat strong.m-stat-value-text { font-size:15px; line-height:1.4; letter-spacing:0; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-form-panel h2 { margin-bottom:16px; }
+html.sas-theme-core :is(.leadflow.marketing-unified, .leadflow .marketing-dashboard) .m-form-panel > section + section { margin-top:24px; }
