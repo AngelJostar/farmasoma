@@ -1,0 +1,10 @@
+@props(['entity','companies','idPrefix'=>'field','useOld'=>true])
+    <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="company_id" label="Empresa" type="select" :value="$entity->company_id" :options="[''=>'Selecciona una empresa']+$companies->pluck('name','id')->all()" required />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="name" label="Nombre de la campaña" :value="$entity->name" required maxlength="200" />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="channel" label="Canal principal" type="select" :value="$entity->channel" :options="[''=>'Selecciona un canal']+\App\Support\Marketing::CHANNELS" required hint="Después puedes vincular sus cuentas desde Configuraciones del panel general." />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="status" label="Estado" type="select" :value="$entity->status" :options="\App\Models\Campaign::STATUSES" />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="start_date" label="Fecha de inicio" type="date" :value="$entity->start_date?->format('Y-m-d')" />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="end_date" label="Fecha de fin" type="date" :value="$entity->end_date?->format('Y-m-d')" />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="budget" label="Presupuesto en MXN" type="number" :value="$entity->budget" min="0" max="999999999999.99" step="0.01" required />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="meta_ad_ids" label="IDs de anuncios de Meta" type="textarea" :value="implode(chr(10),$entity->meta_ad_ids??[])" full maxlength="5000" placeholder="Un ID por línea o separados por comas" hint="Opcional. Identifica la campaña del anuncio que originó una conversación de WhatsApp. No sincroniza anuncios ni resultados de Meta Ads." />
+        <x-field :id-prefix="$idPrefix" :use-old="$useOld" name="objective" label="Objetivo de la campaña" type="textarea" :value="$entity->objective" full maxlength="3000" placeholder="Describe el propósito y los resultados que buscas." />

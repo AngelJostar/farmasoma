@@ -48,7 +48,7 @@ class UserController extends Controller
     {
         abort_unless($request->user()->role === 'superadmin', 403);
         $request->merge(['username' => Str::lower(trim((string) $request->input('username')))]);
-        $data = $request->validate(['name' => ['required', 'string', 'max:200'], 'username' => ['required', 'alpha_dash:ascii', 'max:160', Rule::unique('users')->ignore($user->id)], 'email' => ['nullable', 'email', 'max:255', Rule::unique('users')->ignore($user->id)], 'password' => [$user->exists ? 'nullable' : 'required', 'string', 'min:12', 'max:1024', 'confirmed'], 'role' => ['required', Rule::in(array_keys(User::ROLES))], 'active' => ['required', 'boolean']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:200'], 'username' => ['required', 'alpha_dash:ascii', 'max:160', Rule::unique('users')->ignore($user->id)], 'email' => ['nullable', 'email', 'max:255', Rule::unique('users')->ignore($user->id)], 'password' => [$user->exists ? 'nullable' : 'required', 'string', 'min:'.User::MIN_PASSWORD_LENGTH, 'max:1024', 'confirmed'], 'role' => ['required', Rule::in(array_keys(User::ROLES))], 'active' => ['required', 'boolean']]);
         if (empty($data['password'])) {
             unset($data['password']);
         }

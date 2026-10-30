@@ -36,6 +36,12 @@ class SettingsController extends Controller
         $data['network'] = $channel === 'other' ? ($data['network'] ?? 'Otros canales') : Marketing::NETWORKS[$channel];
         DB::transaction(function () use ($company, $data, $channel) {
             $locked = Company::lockForUpdate()->findOrFail($company->id);
+            if ($channel === 'facebook' && \App\Models\FacebookConnection::where('company_id', $locked->id)->exists()) {
+                throw ValidationException::withMessages(['account_identifier' => 'Actualiza la página desde la conexión de Facebook para verificar su identidad.']);
+            }
+            if ($channel === 'instagram' && \App\Models\InstagramConnection::where('company_id', $locked->id)->exists()) {
+                throw ValidationException::withMessages(['account_identifier' => 'Actualiza la cuenta desde la conexión de Instagram para verificar su identidad.']);
+            }
             $channels = $locked->channels ?? [];
             $channels[$channel] = $data;
             $locked->update(['channels' => $channels]);

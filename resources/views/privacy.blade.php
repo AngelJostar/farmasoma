@@ -7,7 +7,7 @@
     <title>Aviso de privacidad | Farmasoma</title>
     <link rel="stylesheet" href="{{ asset('css/privacidad.css') }}" />
   </head>
-  <body data-login-errors="{{ $errors->any() ? '1' : '0' }}">
+  <body>
     <a class="skip-link" href="#contenido">Ir al aviso de privacidad</a>
     <header class="privacy-header">
       <a class="brand" href="{{ route('home') }}" aria-label="Farmasoma, inicio">
@@ -22,7 +22,7 @@
         <p class="eyebrow">FARMASOMA · PROTECCIÓN DE DATOS</p>
         <h1>Aviso de privacidad</h1>
         <p class="hero-intro">Conoce qué información usamos para atenderte, cómo la protegemos y cómo puedes ejercer tus derechos.</p>
-        <div class="document-meta"><span>Aplicación Farmasoma · WhatsApp Business · Hub de marketing</span><span>Actualizado el <time datetime="2026-10-23">23 de octubre de 2026</time></span></div>
+        <div class="document-meta"><span>Aplicación Farmasoma · WhatsApp Business · Hub de marketing</span><span>Actualizado el <time datetime="2026-10-26">26 de octubre de 2026</time></span></div>
       </div>
 
       <div class="privacy-layout">
@@ -68,7 +68,7 @@
                   <tr><th scope="row">Referencias de archivos</th><td>Tipo, nombre, descripción e identificador de imágenes, audios, videos o documentos enviados. La versión actual del hub conserva estas referencias; no descarga los archivos multimedia.</td></tr>
                   <tr><th scope="row">Origen del contacto</th><td>Referencia del anuncio o enlace que dio origen a la conversación, título y texto del anuncio e identificador de clic, cuando WhatsApp los facilita.</td></tr>
                   <tr><th scope="row">Seguimiento comercial</th><td>Motivo de la consulta, notas de atención, estado de la solicitud y persona del equipo asignada.</td></tr>
-                  <tr><th scope="row">Acceso del equipo</th><td>Nombre, usuario, rol, contraseña protegida mediante una función de derivación, sesión y dirección IP utilizada temporalmente para controlar intentos fallidos de acceso.</td></tr>
+                  <tr><th scope="row">Acceso del equipo</th><td>Nombre, usuario, rol y contraseña protegida mediante una función de derivación. Los registros técnicos de sesión incluyen dirección IP y datos del navegador; la IP también se utiliza temporalmente para controlar intentos fallidos de acceso.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -140,7 +140,7 @@
           <section id="cookies" aria-labelledby="cookies-titulo">
             <p class="section-number">08 / COOKIES</p>
             <h2 id="cookies-titulo">Tecnologías necesarias para iniciar sesión</h2>
-            <p>El acceso al hub utiliza una cookie funcional llamada <code>farmasoma_session</code>, con duración máxima de ocho horas, para mantener la sesión de los usuarios autorizados. Puedes cerrar sesión o eliminarla desde tu navegador; bloquearla impide mantener el acceso al panel.</p>
+            <p>El acceso al hub utiliza la cookie funcional <code>{{ config('session.cookie') }}</code> para mantener la sesión de los usuarios autorizados y la cookie <code>XSRF-TOKEN</code> para proteger los formularios frente a solicitudes no autorizadas. En la configuración actual, la sesión vence después de {{ config('session.lifetime') }} minutos de inactividad; su vigencia se renueva al utilizar el sitio. Puedes cerrar sesión o eliminar estas cookies desde tu navegador; bloquearlas puede impedir el acceso o el envío de formularios.</p>
             <p>Esta versión del sitio y del hub no incorpora píxeles publicitarios ni herramientas de analítica de terceros. Si se agregan tecnologías con otras finalidades, se actualizará este aviso y se habilitarán las opciones de consentimiento que correspondan.</p>
           </section>
 

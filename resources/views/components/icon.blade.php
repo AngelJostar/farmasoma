@@ -9,6 +9,8 @@
 'summary' => '<path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/>',
 'campaign' => '<path d="m4 10 14-5v14L4 14v-4Zm3 5 1 5h3l-1-4m10-7 2-1m-2 6 2 1"/>',
 'conversation' => '<path d="M21 11.5a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11.5Z"/>',
+'inbox' => '<path d="M12 3v9m-3-3 3 3 3-3M5 7l-2 7v6h18v-6l-2-7M3 14h5l2 3h4l2-3h5"/>',
+'user-unassigned' => '<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3m2-12h5"/>',
 'report' => '<path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M8 12h8m-8 4h6"/>',
 'settings' => '<path d="m9 3-.5 2-2 1-2-.5-2 3 1.5 1.5v3L2.5 15l2 3 2-.5 2 1 .5 2.5h5l.5-2.5 2-1 2 .5 2-3-1.5-2v-3L21 8.5l-2-3-2 .5-2-1-.5-2H9Z"/><circle cx="11.5" cy="12" r="3"/>',
 'users' => '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6m3 10v-3a6 6 0 0 0-2-4"/>',

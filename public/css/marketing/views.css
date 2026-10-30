@@ -105,9 +105,6 @@
 .m-conversation-contact { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .m-conversation-contact .m-cell-stack { min-width: 0; }
 .m-conversation-contact h2 { overflow-wrap: anywhere; }
-.m-conversation-context { padding: 16px 20px; border-bottom: 1px solid #edf0f5; }
-.m-conversation-context .m-detail-row { padding-block: 8px; }
-.m-conversation-context .m-referral { margin-top: 12px; }
 .m-conversation-preview { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
 .m-conversation-date { font-size: 10px; margin-block: 2px; }
 .m-inbox-scope { margin: 0; padding: 12px 20px; background: #f8f6ff; border-bottom: 1px solid #eae5f6; line-height: 1.6; }
@@ -154,7 +151,6 @@
   .m-filterbar > .select { flex: 1 1 140px; min-width: 0; }
   .m-search-field { max-width: none; flex-basis: 100%; }
   .m-conversation-list { max-height: 250px; }
-  .m-conversation-context { padding: 14px 17px; }
   .m-message-list { padding: 17px; }
   .m-message { max-width: 100%; }
   .m-panel-head, .m-panel-body { padding: 17px; }

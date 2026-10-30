@@ -10,9 +10,38 @@ class Conversation extends Model
 
     protected function casts(): array
     {
-        return ['referral' => 'array', 'last_message_at' => 'datetime'];
+        return ['marketing_opted_out_at' => 'datetime', 'referral' => 'array', 'last_message_at' => 'datetime', 'ai_paused' => 'boolean', 'ai_revision' => 'integer', 'ai_after_message_id' => 'integer', 'ai_mode_changed_at' => 'datetime'];
     }
 
+    public function aiMode(): string
+    {
+        if ($this->agentCampaign()?->status === 'ended' || $this->marketing_opted_out_at || $this->ai_paused || ! ($this->agentSettings()['enabled'] ?? false)) {
+            return 'off';
+        }
+
+        return in_array($this->ai_mode, ['automatic', 'supervised', 'off'], true) ? $this->ai_mode : 'supervised';
+    }
+
+    public function agentCampaign(): ?Campaign
+    {
+        if (! $this->campaign_id) {
+            return null;
+        }
+        $campaign = $this->relationLoaded('campaign') ? $this->getRelation('campaign') : $this->campaign;
+
+        return $campaign && (int) $campaign->id === (int) $this->campaign_id
+            && (int) $campaign->company_id === (int) $this->company_id ? $campaign : null;
+    }
+
+    public function agentSettings(): array
+    {
+        return $this->agentCampaign()?->ai_settings ?? [];
+    }
+
+    public function agentAttentionMode(): string
+    {
+        return $this->agentCampaign()?->aiAttentionMode() ?? 'per_conversation';
+    }
     public function company()
     {
         return $this->belongsTo(Company::class);
@@ -35,12 +64,21 @@ class Conversation extends Model
 
     public function messages()
     {
-        return $this->hasMany(Message::class)->orderBy('sent_at')->orderBy('id');
+        return $this->hasMany(Message::class)->orderByRaw('COALESCE(sent_at, created_at)')->orderBy('id');
+    }
+
+    public function pendingHumanRequest()
+    {
+        return $this->hasOne(Message::class)->ofMany(['id' => 'max'], function ($query) {
+            $query->where('direction', 'in')->where('metadata->handoff->status', 'pending');
+        });
     }
 
     public function previewMessages()
     {
-        return $this->hasMany(Message::class)->orderByDesc('sent_at')->orderByDesc('id')->limit(1);
+        return $this->hasMany(Message::class)
+            ->where(fn ($query) => $query->where('direction', 'in')->orWhereNull('delivery_status')->orWhereIn('delivery_status', ['sent', 'delivered', 'read']))
+            ->orderByDesc('sent_at')->orderByDesc('id')->limit(1);
     }
 
     public function scopeForCampaign($query, $id)

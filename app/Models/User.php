@@ -10,6 +10,8 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const MIN_PASSWORD_LENGTH = 10;
+
     public const ROLES = ['superadmin' => 'Superadministrador', 'admin' => 'Administrador', 'asesor' => 'Asesor', 'viewer' => 'Consulta'];
 
     protected $fillable = ['name', 'username', 'email', 'password', 'role', 'active', 'source_key'];

@@ -1,0 +1,93 @@
+/* Keep conversation controls compact inside the shared marketing workspace. */
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversations-view { min-width: 0; margin: 0; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-shell { grid-template-columns: minmax(280px, .8fr) minmax(0, 1.7fr); gap: 14px; min-height: 540px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-shell > .panel { min-width: 0; background: #fff; border-color: var(--marketing-border, #e5e8f3); border-radius: 8px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-shell > section { display: flex; flex-direction: column; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-inbox-heading { padding: 12px 14px; min-height: 60px; gap: 8px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-inbox-heading > h2 { font-size: 13px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversations-view .m-filterbar { padding: 12px 14px; gap: 8px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversations-view .m-filterbar .m-search-field { flex: 1 1 180px; max-width: none; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-list { display: block; min-height: 0; max-height: 620px; overflow-y: auto; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-row { padding-right: 10px; gap: 7px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-item { min-width: 0; width: 100%; min-height: 0; padding: 14px 0 14px 14px; border: 0; border-radius: 0; background: transparent; color: var(--marketing-ink, #222846); box-shadow: none; gap: 10px; font-weight: 400; text-align: left; justify-content: flex-start; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-item:hover { background: #f8f6ff; color: var(--marketing-ink, #222846); }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-row.is-selected { background: #f3efff; box-shadow: inset 3px 0 #6955e8; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-row.is-selected .btn.m-conversation-item:hover { background: transparent; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-row-controls { margin-top: 15px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-detail { min-height: 540px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-message-list { flex: 1; min-height: 320px; max-height: 580px; gap: 14px; padding: 18px; background: #fbfaff; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-message { max-width: 92%; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-message p { margin: 0 0 6px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-header { grid-template-columns: minmax(150px, 1fr) minmax(0, 1.8fr) auto; gap: 12px; padding: 14px 16px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-contact { grid-column: 1; grid-row: 1; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-summary { grid-column: 2; grid-row: 1; gap: 12px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-channel { grid-column: 3; grid-row: 1; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-header > .m-human-handoff { grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(#conversation-inbox, #conversation-search, #conversation-detail) { scroll-margin-top: 16px; }
+
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-mode { min-height: 27px; padding: 4px 7px; gap: 4px; border: 1px solid #ddd4ff; border-radius: 6px; background: #f5f1ff; color: #6547bd; font-size: 10px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-mode[data-agent-mode="automatic"] { border-color: #b8e4d5; background: #edf9f4; color: #116e50; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-mode[data-agent-mode="off"] { border-color: #dce1e9; background: #f4f6f9; color: #64748b; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-mode svg { width: 14px; height: 14px; flex-basis: 14px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.btn.m-human-handoff, span.m-human-handoff) { min-height: 27px; padding: 4px 7px; gap: 5px; border: 1px solid #ebc875; border-radius: 6px; background: #fff8e7; color: #855400; font-size: 10px; font-weight: 600; line-height: 1.3; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-human-handoff.is-compact { min-width: 27px; padding: 4px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-human-handoff svg { width: 16px; height: 16px; flex-basis: 16px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-inbox-agent { min-height: 29px; padding: 5px 7px; gap: 4px; font-size: 10px; white-space: nowrap; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-inbox-agent svg { width: 14px; height: 14px; flex-basis: 14px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-inbox-counter > svg { width: 16px; height: 16px; flex-basis: 16px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-composer { padding: 14px 16px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-composer-agent-controls .btn:not(.m-conversation-mode),
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-add-options { min-height: 28px; padding: 5px 8px; gap: 5px; font-size: 11px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-add-options svg { width: 14px; height: 14px; flex-basis: 14px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-composer-send-controls .btn { min-height: 34px; padding: 7px 11px; font-size: 12px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-composer-question .btn { min-height: 25px; padding: 3px 7px; font-size: 11px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.m-composer-attachment, .m-resource-message-attachment) .btn { min-height: 28px; padding: 5px 8px; font-size: 11px; }
+
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-instructions-toolbar .btn { min-height: 28px; padding: 4px 7px; gap: 5px; border-color: transparent; background: transparent; color: #34415b; font-size: 11px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-instructions-toolbar .btn[aria-pressed="true"] { color: #6547bd; border-color: #d9cdff; background: #eee8ff; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.m-question-section-heading, .m-question-editor) .btn { min-height: 30px; padding: 5px 9px; font-size: 11px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-editor-actions .btn { color: #9e3545; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-button-row > .btn { font-size: 18px; padding: 4px 8px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-resource-tools .btn { min-height: 26px; padding: 4px 7px; font-size: 10px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-editor > summary .btn.m-question-enabled { min-width: 70px; min-height: 28px; padding: 4px 9px; border-color: #dce1e9; background: #f4f6f9; color: #64748b; font-weight: 600; line-height: 1.3; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-editor > summary .btn.m-question-enabled[data-enabled="true"] { border-color: #b8e4d5; background: #edf9f4; color: #116e50; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.m-resource-section-heading, .m-resource-library-meta, .m-resource-card) .btn { min-height: 29px; padding: 5px 9px; font-size: 11px; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-card .btn.m-resource-enabled { min-width: 66px; min-height: 26px; padding: 3px 7px; color: #64748b; background: #f4f6f9; border-color: #dce1e9; font-weight: 600; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-card .btn.m-resource-enabled[aria-pressed="true"] { border-color: #b8e4d5; background: #edf9f4; color: #116e50; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-card .btn.m-resource-archive-button { color: #8c5260; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.m-question-section-heading, .m-resource-section-heading) p { margin: 5px 0 0; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-help { margin: 12px 0; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-help { margin: 10px 0; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-card p { margin: 5px 0 0; }
+html.sas-theme-core .leadflow.marketing-conversations-workspace .m-question-choice p { margin: 9px 0; }
+
+@container (max-width: 500px) {
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-inbox-agent { padding: 5px; min-width: 27px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-inbox-counter > svg { width: 14px; height: 14px; flex-basis: 14px; }
+}
+@media (max-width: 1280px) {
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-header { grid-template-columns: minmax(0, 1fr) auto; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-summary { grid-column: 1 / -1; grid-row: 2; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-channel { grid-column: 2; grid-row: 1; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-header > .m-human-handoff { grid-row: 3; }
+}
+@media (max-width: 1000px) {
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-shell { grid-template-columns: minmax(0, 1fr); }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-list { max-height: 280px; }
+}
+@media (max-width: 600px) {
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-shell { gap: 12px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-inbox-heading,
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversations-view .m-filterbar,
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-composer { padding: 12px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-row { padding-right: 9px; gap: 5px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-item { padding-left: 12px; gap: 8px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .btn.m-conversation-mode { font-size: 9px; padding: 4px 5px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-message-list { padding: 14px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-message { max-width: 100%; padding: 11px 12px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-resource-actions .btn { font-size: 10px; padding: 5px 7px; }
+}
+@media (max-width: 480px) {
+    html.sas-theme-core .leadflow.marketing-conversations-workspace .m-conversation-header { padding: 12px; }
+    html.sas-theme-core .leadflow.marketing-conversations-workspace :is(.m-composer-attachment, .m-resource-message-attachment) { flex-wrap: wrap; }
+}

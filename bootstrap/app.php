@@ -10,6 +10,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn () => route('home', ['login' => 1]));
+        $middleware->trimStrings(except: ['instructions']);
         $middleware->redirectUsersTo(fn () => route('marketing.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

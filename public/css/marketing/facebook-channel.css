@@ -1,0 +1,33 @@
+.facebook-workspace .facebook-section { overflow:hidden; }
+.facebook-workspace .m-panel-head { display:flex; align-items:center; justify-content:space-between; }
+.facebook-workspace .m-panel-head p { margin:6px 0 0; font-size:12px; color:var(--marketing-muted); }
+.facebook-section-body { padding:18px; display:grid; gap:16px; min-width:0; }
+.facebook-section-body > p { margin:0; font-size:13px; line-height:1.6; }
+.facebook-company { padding:6px 10px; font-size:12px; font-weight:650; }
+.facebook-current-connection { display:flex; justify-content:space-between; align-items:center; gap:16px; background:#f8f7ff; border:1px solid #e6e2f5; border-radius:8px; padding:14px; }
+.facebook-current-connection p { margin:5px 0 0; color:var(--marketing-muted); font-size:12px; }
+.facebook-credentials { border:1px solid var(--marketing-border); border-radius:8px; padding:14px; }
+.facebook-credentials summary { cursor:pointer; font-size:13px; font-weight:650; }
+html.sas-theme-core .marketing-unified .facebook-connection-form { margin-top:16px; }
+.facebook-workspace .m-field { display:grid; gap:7px; }
+.facebook-workspace .m-field > label { font-size:12px; font-weight:650; }
+.facebook-workspace .m-field small { font-size:11px; line-height:1.6; }
+.facebook-form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.facebook-destination { display:flex; align-items:center; gap:8px; margin:0; color:var(--marketing-muted); font-size:13px; }
+.facebook-destination svg { width:22px; height:22px; color:#1877f2; }
+.facebook-empty { display:flex; gap:14px; align-items:center; padding:16px 0; }
+.facebook-empty > svg { flex:0 0 34px; width:34px; height:34px; color:#6955e8; }
+.facebook-empty strong { font-size:13px; }
+.facebook-empty p { margin:5px 0 0; font-size:12px; color:var(--marketing-muted); }
+.facebook-publication { border:1px solid var(--marketing-border); border-radius:8px; padding:16px; display:grid; gap:14px; min-width:0; }
+.facebook-publication > header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.facebook-publication > header > div { display:grid; gap:5px; font-size:13px; }
+.facebook-post-preview { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px; line-height:1.7; background:#faf9ff; border-radius:6px; padding:16px; }
+.facebook-post-link { margin:0; overflow-wrap:anywhere; font-size:12px; }
+.facebook-publish-form { display:grid; justify-items:start; gap:14px; border-top:1px solid var(--marketing-border); padding-top:14px; }
+.facebook-publish-confirm { display:flex; gap:9px; align-items:flex-start; font-size:12px; line-height:1.6; }
+.facebook-publish-confirm input { margin-top:3px; flex:0 0 auto; accent-color:#6955e8; }
+.facebook-notice { padding:12px; border-radius:6px; background:#fff8e8; color:#80590c; font-size:12px; line-height:1.6; margin:0; }
+.facebook-publication > .btn { justify-self:start; }
+.facebook-section[id] { scroll-margin-top:18px; }
+@media(max-width:600px) { .facebook-section-body { padding:12px; } .facebook-current-connection { align-items:flex-start; flex-direction:column; } .facebook-post-preview { padding:12px; } }

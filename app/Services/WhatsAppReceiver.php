@@ -11,6 +11,7 @@ use App\Models\Message;
 use App\Support\Marketing;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class WhatsAppReceiver
 {
@@ -156,7 +157,7 @@ class WhatsAppReceiver
         abort_unless(($payload['object'] ?? null) === 'whatsapp_business_account' && is_array($payload['entry'] ?? null), 400);
         abort_unless($this->status()['configured'], 503, 'Recepción de WhatsApp no configurada.');
         abort_if(count($payload['entry']) > 100, 413);
-        $counts = ['received' => 0, 'duplicates' => 0, 'ignored' => 0];
+        $counts = ['received' => 0, 'duplicates' => 0, 'ignored' => 0, 'statuses' => 0];
         foreach ($payload['entry'] as $entry) {
             if (! is_array($entry) || (string) ($entry['id'] ?? '') !== (string) config('whatsapp.waba_id') || ! is_array($entry['changes'] ?? null)) {
                 $counts['ignored']++;
@@ -166,13 +167,24 @@ class WhatsAppReceiver
             abort_if(count($entry['changes']) > 100, 413);
             foreach ($entry['changes'] as $change) {
                 $value = is_array($change) ? ($change['value'] ?? null) : null;
-                if (! is_array($value) || ($change['field'] ?? '') !== 'messages' || ($value['messaging_product'] ?? '') !== 'whatsapp' || (string) data_get($value, 'metadata.phone_number_id') !== (string) config('whatsapp.phone_number_id') || ! is_array($value['messages'] ?? null)) {
+                if (! is_array($value) || ($change['field'] ?? '') !== 'messages' || ($value['messaging_product'] ?? '') !== 'whatsapp' || (string) data_get($value, 'metadata.phone_number_id') !== (string) config('whatsapp.phone_number_id')) {
                     $counts['ignored']++;
 
                     continue;
                 }
-                abort_if(count($value['messages']) > 100, 413);
-                foreach ($value['messages'] as $message) {
+                if (! is_array($value['messages'] ?? null) && ! is_array($value['statuses'] ?? null)) {
+                    $counts['ignored']++;
+
+                    continue;
+                }
+                $statuses = is_array($value['statuses'] ?? null) ? $value['statuses'] : [];
+                abort_if(count($statuses) > 100, 413);
+                foreach ($statuses as $status) {
+                    $counts[is_array($status) ? $this->storeStatus($status) : 'ignored']++;
+                }
+                $messages = is_array($value['messages'] ?? null) ? $value['messages'] : [];
+                abort_if(count($messages) > 100, 413);
+                foreach ($messages as $message) {
                     if (! is_array($message)) {
                         $counts['ignored']++;
 
@@ -185,6 +197,113 @@ class WhatsAppReceiver
         }
 
         return $counts;
+    }
+
+    private function storeStatus(array $status): string
+    {
+        $id = $this->text($status['id'] ?? null, 256);
+        $recipient = $this->text($status['recipient_id'] ?? null, 80);
+        $state = $status['status'] ?? null;
+        $timestamp = $status['timestamp'] ?? null;
+        $requestId = $status['biz_opaque_callback_data'] ?? null;
+        if ($id === '' || strlen($id) > 255 || ! preg_match('/^[0-9]{5,20}$/', $recipient) || ! in_array($state, ['sent', 'delivered', 'read', 'failed'], true) || ! is_numeric($timestamp) || (float) $timestamp <= 0 || (float) $timestamp > now()->addMinutes(5)->timestamp) {
+            return 'ignored';
+        }
+        $query = Message::where('direction', 'out')->whereHas('conversation', fn ($q) => $q
+            ->where('company_id', $this->company()->id)
+            ->where('channel', 'whatsapp')->where('phone_number_id', (string) config('whatsapp.phone_number_id'))
+            ->where('wa_id', $recipient));
+        $message = (clone $query)->where('provider_id', $id)->first();
+        if (! $message && is_string($requestId) && Str::isUuid($requestId)) {
+            $message = $query->whereNull('provider_id')->where('request_id', strtolower($requestId))->first();
+        }
+        if (! $message) {
+            return 'ignored';
+        }
+
+        return DB::transaction(function () use ($message, $id, $state, $timestamp, $status, $recipient) {
+            $conversation = Conversation::whereKey($message->conversation_id)->lockForUpdate()->firstOrFail();
+            $message = Message::whereKey($message->id)->lockForUpdate()->firstOrFail();
+            if ((int) $conversation->company_id !== (int) $this->company()->id || $conversation->channel !== 'whatsapp' || (string) $conversation->phone_number_id !== (string) config('whatsapp.phone_number_id') || (string) $conversation->wa_id !== $recipient) {
+                return 'ignored';
+            }
+            if (($message->provider_id !== null && $message->provider_id !== $id) || Message::where('provider_id', $id)->whereKeyNot($message->id)->exists() || (int) $timestamp < $message->created_at->timestamp - 60) {
+                return 'ignored';
+            }
+            $rank = ['sending' => 0, 'unknown' => 0, 'sent' => 1, 'failed' => 2, 'delivered' => 3, 'read' => 4];
+            if (($rank[$message->delivery_status] ?? 0) >= $rank[$state]) {
+                return 'duplicates';
+            }
+            $code = data_get($status, 'errors.0.code');
+            $safeCode = is_int($code) || (is_string($code) && preg_match('/^[0-9]{1,12}$/', $code)) ? 'meta_'.$code : 'delivery_failed';
+            $message->update(['provider_id' => $id, 'delivery_status' => $state, 'failure_code' => $state === 'failed' ? $safeCode : null]);
+            if ($state !== 'failed') {
+                WhatsAppSender::recordAccepted($message, $conversation);
+            }
+
+            return 'statuses';
+        });
+    }
+
+    private function verifiedQuestionReply(array $metadata, string $context, Conversation $conversation, Carbon $sent): ?array
+    {
+        $replyId = $metadata['reply_id'] ?? '';
+        if (! is_string($replyId) || ! preg_match('/^fmq:([1-9][0-9]*):([a-zA-Z0-9_-]{1,64})$/', $replyId, $match) || $context === '') {
+            return null;
+        }
+        $outgoing = $conversation->messages()->whereKey($match[1])->where('direction', 'out')
+            ->where('type', 'interactive')->where('provider_id', $context)
+            ->whereIn('delivery_status', ['sent', 'delivered', 'read'])->first();
+        if (! $outgoing || ! $conversation->campaign_id || (int) $outgoing->campaign_id !== (int) $conversation->campaign_id
+            || ! $outgoing->sent_at || $sent->lt($outgoing->sent_at) || $sent->gt(now()->addMinute())) {
+            return null;
+        }
+        $interactive = data_get($outgoing->metadata, 'interactive');
+        if (! is_array($interactive) || ! is_array($interactive['buttons'] ?? null)) {
+            return null;
+        }
+        foreach ($interactive['buttons'] as $button) {
+            if (is_array($button) && ($button['id'] ?? null) === $match[2]
+                && in_array($button['action'] ?? null, ['continue', 'handoff', 'stop', 'send_resource'], true)) {
+                $reply = ['question_id' => $interactive['question_id'], 'button_id' => $button['id'],
+                    'title' => $button['title'], 'action' => $button['action'], 'outgoing_message_id' => $outgoing->id];
+                if ($button['action'] === 'send_resource') {
+                    if (! is_int($button['resource_id'] ?? null) || $button['resource_id'] < 1
+                        || ! is_string($button['caption'] ?? null) || trim($button['caption']) === ''
+                        || mb_strlen($button['caption']) > 1024) {
+                        return null;
+                    }
+                    $reply['resource_id'] = $button['resource_id'];
+                    $reply['caption'] = $button['caption'];
+                }
+                return $reply;
+            }
+        }
+        return null;
+    }
+
+    private function applyQuestionReply(Message $source, Conversation $conversation, Company $company): void
+    {
+        $action = data_get($source->metadata, 'question_reply.action');
+        if (! $action || ! $source->sent_at || $source->sent_at->gt(now()) || $source->sent_at->lte(now()->subHours(24))) {
+            return;
+        }
+        if ($action === 'stop') {
+            $conversation->update(['marketing_opted_out_at' => now(), 'ai_mode' => 'off', 'ai_paused' => true,
+                'ai_activated_by' => null, 'ai_revision' => $conversation->ai_revision + 1,
+                'ai_after_message_id' => $source->id, 'ai_mode_changed_at' => now()]);
+            Activity::create(['company_id' => $company->id, 'campaign_id' => $conversation->campaign_id,
+                'type' => 'commercial_followup_stopped', 'description' => 'El contacto eligió detener el seguimiento comercial.',
+                'metadata' => ['conversation_id' => $conversation->id, 'source_message_id' => $source->id]]);
+        } elseif ($action === 'handoff' && $conversation->aiMode() !== 'automatic') {
+            // Supervised/off stays under human control; no unsolicited automatic acknowledgement.
+            $metadata = $source->metadata ?? [];
+            $metadata['handoff'] = ['status' => 'pending', 'requested_at' => now()->toIso8601String(), 'revision' => $conversation->ai_revision];
+            $source->update(['metadata' => $metadata]);
+            Activity::create(['company_id' => $company->id, 'campaign_id' => $conversation->campaign_id,
+                'type' => 'human_handoff_requested', 'description' => 'El contacto solicitó atención de un asesor.',
+                'metadata' => ['conversation_id' => $conversation->id, 'source_message_id' => $source->id]]);
+        }
     }
 
     private function store(array $incoming, array $contacts): string
@@ -200,8 +319,9 @@ class WhatsAppReceiver
         $name = $this->text(data_get($contact, 'profile.name'), 200) ?: $from;
         [$type,$body,$metadata] = $this->content($incoming);
         $referral = $this->referral($incoming);
+        $replyContext = $this->text(data_get($incoming, 'context.id'), 255);
 
-        return DB::transaction(function () use ($id, $from, $sent, $name, $type, $body, $metadata, $referral) {
+        return DB::transaction(function () use ($id, $from, $sent, $name, $type, $body, $metadata, $referral, $replyContext) {
             // The receiver and campaign editor lock the company to serialize attribution and duplicate checks.
             $company = Company::lockForUpdate()->findOrFail($this->company()->id);
             $receipt = hash('sha256', $id);
@@ -216,19 +336,50 @@ class WhatsAppReceiver
                 $lead->update(['wa_id' => $from]);
             }
             $conversation = Conversation::firstOrCreate(['company_id' => $company->id, 'phone_number_id' => (string) config('whatsapp.phone_number_id'), 'wa_id' => $from], ['lead_id' => $lead->id, 'campaign_id' => $campaignId, 'contact_name' => $name, 'channel' => 'whatsapp', 'source' => 'whatsapp', 'referral' => $referral, 'attribution' => $attribution]);
+            if ($conversation->wasRecentlyCreated) {
+                $settings = $conversation->agentSettings();
+                $attentionMode = $conversation->agentAttentionMode();
+                $mode = $conversation->agentCampaign()?->status === 'ended' || ! ($settings['enabled'] ?? false) ? 'off'
+                    : ($attentionMode === 'per_conversation' ? 'supervised' : $attentionMode);
+                if ($mode === 'automatic' && ! preg_match('/^[0-9]{5,20}$/', (string) $conversation->wa_id)) {
+                    $mode = 'off';
+                }
+                $conversation->update([
+                    'ai_mode' => $mode, 'ai_paused' => $mode === 'off',
+                    'ai_activated_by' => $mode === 'automatic' ? ($settings['attention_activated_by'] ?? null) : null,
+                    'ai_after_message_id' => 0,
+                    // Use the activation time, not delivery time: the first message was sent before it arrived.
+                    'ai_mode_changed_at' => $settings['attention_mode_changed_at'] ?? now()->startOfSecond(),
+                ]);
+            }
+            $conversation = Conversation::whereKey($conversation->id)->lockForUpdate()->firstOrFail();
+            $conversation->setRelation('company', $company);
+            if (! $referral && $conversation->campaign_id && $conversation->agentCampaign()) {
+                $campaignId = $conversation->campaign_id;
+                $attribution = 'conversation';
+            }
+            if ($reply = $this->verifiedQuestionReply($metadata, $replyContext, $conversation, $sent)) {
+                $campaignId = $conversation->campaign_id;
+                $attribution = 'conversation';
+                $metadata['question_reply'] = $reply;
+                $body = $reply['title'];
+            }
             $message = $conversation->messages()->create(['provider_id' => $id, 'campaign_id' => $campaignId, 'direction' => 'in', 'type' => $type, 'body' => $body, 'metadata' => $metadata, 'referral' => $referral, 'attribution' => $attribution, 'sent_at' => $sent, 'received_at' => now()]);
             $previous = null;
             foreach ($conversation->messages()->where('direction', 'in')->get() as $item) {
-                if (! $item->referral && $previous) {
+                if (! $item->referral && $previous && ! data_get($item->metadata, 'question_reply')) {
                     $item->update(['campaign_id' => $previous->campaign_id, 'attribution' => 'conversation']);
                 }
                 $previous = $item;
             }
             // Out-of-order deliveries keep the preview on the most recent message.
-            $latest = $conversation->messages()->reorder()->orderByDesc('sent_at')->orderByDesc('id')->first();
+            $latest = $conversation->messages()->where(fn ($q) => $q->where('direction', 'in')->orWhereIn('delivery_status', ['sent', 'delivered', 'read']))->reorder()->orderByDesc('sent_at')->orderByDesc('id')->first();
             $conversation->update(['last_message' => $latest->body, 'last_message_at' => $latest->sent_at, 'unread_count' => $conversation->unread_count + 1]);
             DB::table('whatsapp_receipts')->insert(['message_id' => $receipt, 'received_at' => now()]);
             Activity::create(['company_id' => $company->id, 'campaign_id' => $message->fresh()->campaign_id, 'type' => 'whatsapp', 'description' => 'Mensaje recibido de '.$name]);
+            $message->refresh();
+            $this->applyQuestionReply($message, $conversation, $company);
+            app(AutomaticConversationReply::class)->enqueue($message, $conversation, $company);
 
             return 'received';
         });
