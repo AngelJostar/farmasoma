@@ -36,16 +36,16 @@ class FarmasomaTest extends TestCase
     public function test_public_site_and_login_are_rendered_by_laravel(): void
     {
         $this->get('/')->assertOk()->assertSee('Líderes en Salud Farmacéutica', false)->assertSee('name="_token"', false)->assertDontSee('/api/login');
-        $this->get('/login')->assertOk()->assertSee('Iniciar sesión')->assertSee('action="'.route('login.store').'"', false);
+        $this->get('/login')->assertRedirect(route('home', ['login' => 1]));
         $this->get('/aviso-de-privacidad')->assertOk();
-        $this->get('/marketing')->assertRedirect('/login');
+        $this->get('/marketing')->assertRedirect(route('home', ['login' => 1]));
         $this->get('/data/users.json')->assertNotFound();
     }
 
     public function test_login_and_logout_use_laravel_session(): void
     {
         $user = User::factory()->create(['username' => 'adminlocal', 'password' => Hash::make('A-secure-pass12!'), 'active' => true, 'role' => 'superadmin']);
-        $this->post('/login', ['username' => 'ADMINLOCAL', 'password' => 'A-secure-pass12!'])->assertRedirect(route('marketing.dashboard'));
+        $this->post('/', ['username' => 'ADMINLOCAL', 'password' => 'A-secure-pass12!'])->assertRedirect(route('marketing.dashboard'));
         $this->assertAuthenticatedAs($user);
         $this->post('/logout')->assertRedirect('/');
         $this->assertGuest();
@@ -54,17 +54,17 @@ class FarmasomaTest extends TestCase
     public function test_inactive_accounts_and_wrong_passwords_cannot_login(): void
     {
         User::factory()->create(['username' => 'inactive', 'password' => 'A-secure-pass12!', 'active' => false]);
-        $this->from('/login')->post('/login', ['username' => 'inactive', 'password' => 'A-secure-pass12!'])->assertSessionHasErrors('username');
+        $this->from('/login')->post('/', ['username' => 'inactive', 'password' => 'A-secure-pass12!'])->assertSessionHasErrors('username');
         $this->assertGuest();
-        $this->post('/login', ['username' => 'unknown', 'password' => 'anything'])->assertSessionHasErrors('username');
+        $this->post('/', ['username' => 'unknown', 'password' => 'anything'])->assertSessionHasErrors('username');
     }
 
     public function test_login_attempts_are_rate_limited(): void
     {
         for ($i = 0; $i < 5; $i++) {
-            $this->post('/login', ['username' => 'wrong', 'password' => 'wrong']);
+            $this->post('/', ['username' => 'wrong', 'password' => 'wrong']);
         }
-        $this->post('/login', ['username' => 'wrong', 'password' => 'wrong'])->assertSessionHasErrors(['username' => 'Demasiados intentos. Intenta de nuevo en 60 segundos.']);
+        $this->post('/', ['username' => 'wrong', 'password' => 'wrong'])->assertSessionHasErrors(['username' => 'Demasiados intentos. Intenta de nuevo en 60 segundos.']);
     }
 
     public function test_every_administrative_screen_renders_with_real_relations(): void

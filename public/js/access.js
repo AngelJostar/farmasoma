@@ -1,24 +1,54 @@
 (() => {
     const dialog = document.querySelector('#login-dialog');
-    const open = () => { if (dialog && !dialog.open) dialog.showModal(); };
-    document.querySelectorAll('[data-open-login]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); open(); }));
+    const form = document.querySelector('#login-form');
+    if (!dialog || !form) return;
+
+    const submit = form.querySelector('[type="submit"]');
+    const originalLabel = submit.innerHTML;
+    const password = form.querySelector('[name="password"]');
+    const passwordToggle = form.querySelector('.password-toggle');
+    let submitting = false;
+
+    const resetSubmit = () => {
+        submitting = false;
+        submit.disabled = false;
+        submit.innerHTML = originalLabel;
+        form.removeAttribute('aria-busy');
+    };
+    const open = () => {
+        resetSubmit();
+        if (!dialog.open) dialog.showModal();
+    };
+
+    document.querySelectorAll('[data-open-login]').forEach(button => {
+        button.addEventListener('click', event => { event.preventDefault(); open(); });
+    });
     document.querySelector('[data-close-login]')?.addEventListener('click', () => dialog.close());
-    dialog?.addEventListener('close', () => { const input=document.querySelector('#password'); input.value=''; input.type='password'; document.querySelector('.password-toggle')?.setAttribute('aria-pressed','false'); });
-    dialog?.addEventListener('click', event => {
+
+    dialog.addEventListener('close', () => {
+        password.value = '';
+        password.type = 'password';
+        passwordToggle?.setAttribute('aria-pressed', 'false');
+        passwordToggle?.setAttribute('aria-label', 'Mostrar contraseña');
+        resetSubmit();
+    });
+    dialog.addEventListener('click', event => {
         const box = dialog.getBoundingClientRect();
         if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
     });
-    document.querySelectorAll('.password-toggle').forEach(button => button.addEventListener('click', () => {
-        const input = document.getElementById(button.getAttribute('aria-controls'));
-        const visible = input.type === 'password';
-        input.type = visible ? 'text' : 'password';
-        button.setAttribute('aria-pressed', String(visible));
-        button.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
-    }));
-    if (document.body.dataset.loginErrors === '1') open();
-    document.querySelector('#login-form')?.addEventListener('submit', event => {
-        const button = event.currentTarget.querySelector('[type=submit]');
-        button.disabled = true;
-        button.textContent = 'Ingresando…';
+    passwordToggle?.addEventListener('click', () => {
+        const visible = password.type === 'password';
+        password.type = visible ? 'text' : 'password';
+        passwordToggle.setAttribute('aria-pressed', String(visible));
+        passwordToggle.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
     });
+    form.addEventListener('submit', event => {
+        if (submitting) { event.preventDefault(); return; }
+        submitting = true;
+        submit.disabled = true;
+        submit.textContent = 'Ingresando…';
+        form.setAttribute('aria-busy', 'true');
+    });
+    window.addEventListener('pageshow', resetSubmit);
+    if (document.body.dataset.loginOpen === '1' || location.hash === '#login') open();
 })();

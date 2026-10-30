@@ -14,7 +14,7 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'same-origin');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
         $response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'self'; object-src 'none'");
-        if ($request->is('marketing*') || $request->is('login')) {
+        if ($request->routeIs('home', 'login', 'login.store', 'logout', 'marketing.*')) {
             $response->headers->set('Cache-Control', 'no-store, private');
         }
 

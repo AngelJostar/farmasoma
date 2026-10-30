@@ -74,7 +74,7 @@ La cobertura incluye página pública, sesiones, limitación de intentos, pantal
 |---|---|
 | Página publicitaria | `/` → `resources/views/home.blade.php` |
 | Aviso de privacidad | `/aviso-de-privacidad` |
-| Ventana de acceso y página de acceso | POST `/login`, GET `/login` |
+| Acceso desde el modal de la página principal | POST `/`; GET `/login` redirige a `/?login=1` |
 | Panel general | `/marketing?tab=channels`, `/marketing?tab=summary` |
 | Empresas | `/marketing/companies` |
 | Campañas | `/marketing/campaigns` |
@@ -90,3 +90,6 @@ El diseño usa los recursos visuales de la web actual. No se incorporó la aplic
 ## Conexión de WhatsApp conservada
 
 Las credenciales del proyecto anterior ya se conservaron y el receptor HTTPS aislado está preparado. Consulta `CONEXION-WHATSAPP.md` para actualizar la URL en Meta y volver a iniciar la conexión con `scripts/start-whatsapp.ps1`. El archivo privado `.env.webhook.txt` contiene los valores para copiar, sin necesidad de generar otro token.
+
+
+El acceso es único y está en el modal de la página principal. Los visitantes de páginas protegidas vuelven a `/?login=1`; después de autenticar se conserva la página que intentaban abrir. Si ya hay sesión activa, el icono de perfil abre el panel directamente.

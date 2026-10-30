@@ -15,11 +15,11 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('home');
 Route::view('/aviso-de-privacidad', 'privacy')->name('privacy');
 Route::redirect('/privacidad.html', '/aviso-de-privacidad');
-Route::redirect('/login.html', '/login');
+Route::redirect('/login.html', '/?login=1');
 Route::redirect('/index.html', '/');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');
-    Route::post('/login', [SessionController::class, 'store'])->name('login.store');
+    Route::post('/', [SessionController::class, 'store'])->name('login.store');
 });
 Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth')->name('logout');
 Route::middleware(['auth', ActiveAccount::class])->prefix('marketing')->name('marketing.')->group(function () {
@@ -37,5 +37,5 @@ Route::middleware(['auth', ActiveAccount::class])->prefix('marketing')->name('ma
     Route::get('settings', [SettingsController::class, 'index'])->name('settings');
     Route::patch('settings', [SettingsController::class, 'update'])->name('settings.update');
     Route::post('companies/{company}/channels/{channel}', [SettingsController::class, 'channel'])->name('channels.update');
-    Route::post('campaign-channels',[SettingsController::class, 'link'])->name('channels.link');
+    Route::post('campaign-channels', [SettingsController::class, 'link'])->name('channels.link');
 });

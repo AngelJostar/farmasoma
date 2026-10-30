@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -14,27 +15,35 @@ class SessionController extends Controller
 {
     public function create()
     {
-        return view('auth.login');
+        return redirect()->route('home', ['login' => 1]);
     }
 
-    public function store(Request $request)
+    public function store(LoginRequest $request)
     {
-        $data = $request->validate(['username' => ['required', 'string', 'max:160'], 'password' => ['required', 'string', 'max:1024']]);
-        $key = 'login:'.Str::lower($data['username']).'|'.$request->ip();
+        $data = $request->validated();
+        $key = 'login:'.$data['username'].'|'.$request->ip();
         if (RateLimiter::tooManyAttempts($key, 5)) {
-            throw ValidationException::withMessages(['username' => 'Demasiados intentos. Intenta de nuevo en '.RateLimiter::availableIn($key).' segundos.']);
+            throw $this->loginError('Demasiados intentos. Intenta de nuevo en '.RateLimiter::availableIn($key).' segundos.');
         }
-        $user = User::where('username', Str::lower(trim($data['username'])))->first();
+
+        $user = User::where('username', $data['username'])->first();
         $valid = Hash::check($data['password'], $user?->password ?? Hash::make(Str::random(32)));
         if (! $user || ! $valid || ! $user->active) {
             RateLimiter::hit($key, 60);
-            throw ValidationException::withMessages(['username' => 'Usuario o contraseña incorrectos.']);
+            throw $this->loginError('Usuario o contraseña incorrectos.');
         }
+
         RateLimiter::clear($key);
         Auth::login($user);
         $request->session()->regenerate();
 
         return redirect()->intended(route('marketing.dashboard'));
+    }
+
+    private function loginError(string $message): ValidationException
+    {
+        return ValidationException::withMessages(['username' => $message])
+            ->redirectTo(route('home', ['login' => 1]));
     }
 
     public function destroy(Request $request)

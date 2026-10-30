@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/login.css') }}" />
   </head>
-  <body data-login-errors="{{ $errors->any() ? '1' : '0' }}">
+  <body data-login-open="{{ request()->boolean('login') || $errors->any() ? '1' : '0' }}">
     <header class="site-header" data-header>
       <a class="brand" href="#inicio" aria-label="Farmasoma inicio">
         <span class="brand-name">FARMASOMA</span>
@@ -33,12 +33,21 @@
         <a href="#contacto">Contacto</a>
       </nav>
 
+      @auth
+      <a class="profile-button" href="{{ route('marketing.dashboard') }}" aria-label="Abrir panel de marketing" title="Abrir panel de marketing">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8" r="3.5"></circle>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
+        </svg>
+      </a>
+      @else
       <button class="profile-button" type="button" aria-label="Iniciar sesión" title="Iniciar sesión" aria-haspopup="dialog" aria-controls="login-dialog" data-open-login>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
           <circle cx="12" cy="8" r="3.5"></circle>
           <path d="M5 21v-2a7 7 0 0 1 14 0v2"></path>
         </svg>
       </button>
+      @endauth
     </header>
 
     <main>
@@ -492,6 +501,7 @@
       </section>
     </main>
 
+    @guest
     <dialog class="login-dialog" id="login-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-intro">
       <div class="login-dialog-content">
         <button class="dialog-close" type="button" aria-label="Cerrar inicio de sesión" data-close-login>
@@ -503,7 +513,7 @@
         <p class="kicker">FARMASOMA · HUB DE MARKETING</p>
         <h2 id="dialog-title">Iniciar sesión</h2>
         <p class="login-intro" id="dialog-intro">Ingresa tus datos para acceder a tu cuenta.</p>
-        <form id="login-form" method="post" action="{{ route('login.store') }}" aria-describedby="preview-note">
+        <form id="login-form" method="post" action="{{ route('login.store', [], false) }}" aria-describedby="preview-note">
           @csrf
           <div class="form-field">
             <label for="username">Usuario</label>
@@ -524,12 +534,13 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5 7 7-7 7M5 12h14" /></svg>
           </button>
           <p class="preview-note" id="preview-note">Acceso al panel de marketing de Farmasoma. <a class="privacy-link" href="{{ route('privacy') }}" target="_blank" rel="noopener">Aviso de privacidad</a>.</p>
-          <p class="login-status" id="login-status" role="status" aria-live="polite" aria-atomic="true">{{ $errors->first() }}</p>
+          <p class="login-status" id="login-status" data-state="{{ $errors->any() ? 'error' : '' }}" role="status" aria-live="polite" aria-atomic="true">{{ $errors->first() }}</p>
         </form>
       </div>
     </dialog>
+    @endguest
 
     <script src="{{ asset('js/website.js') }}" defer></script>
-    <script src="{{ asset('js/access.js') }}" defer></script>
+    <script src="{{ asset('js/access.js') }}?v={{ filemtime(public_path('js/access.js')) }}" defer></script>
   </body>
 </html>
