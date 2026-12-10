@@ -37,7 +37,7 @@ class SessionController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->intended(route('marketing.dashboard'));
+        return redirect()->intended(route($user->canAccessMarketing() ? 'marketing.dashboard' : 'dashboard'));
     }
 
     private function loginError(string $message): ValidationException

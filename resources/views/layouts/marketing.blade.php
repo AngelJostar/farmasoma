@@ -27,21 +27,13 @@
         <script src="{{ asset('js/conversation-live.js') }}" defer></script>
         <script src="{{ asset('js/conversation-handoff.js') }}" defer></script>
     @endif
+    <link rel="stylesheet" href="{{ asset('css/farmasoma-unified.css') }}?v={{ filemtime(public_path('css/farmasoma-unified.css')) }}">
 </head>
 <body>
 <a class="skip-link" href="#workspace">Ir al contenido</a>
 <div class="sas-app-shell" id="app-shell">
     <button class="sidebar-backdrop" id="sidebar-backdrop" aria-label="Cerrar menú de navegación" hidden></button>
-    <aside class="sas-sidebar" id="marketing-sidebar" aria-label="Navegación principal">
-        <a class="sas-brand farmasoma-brand" href="{{ route('marketing.dashboard',$scope) }}"><span><strong>FARMASOMA</strong><small>PHARMACEUTICAL · BIOTECH · AI</small></span></a>
-        <div class="workspace-label"><span class="workspace-dot"></span>CENTRAL DE MARKETING</div>
-        <nav class="sas-navigation" aria-label="Marketing"><div class="sas-nav-list">
-            @foreach($navigation as $key=>[$label,$icon,$route])
-                <a class="sas-nav-link {{ request()->routeIs(...($key==='dashboard'?['marketing.dashboard','marketing.companies.*','marketing.facebook.*','marketing.instagram.*']:['marketing.'.$key.'*']))?'is-active':'' }}" href="{{ route($route,$scope) }}" @if(request()->routeIs(...($key==='dashboard'?['marketing.dashboard','marketing.companies.*','marketing.facebook.*','marketing.instagram.*']:['marketing.'.$key.'*']))) aria-current="page" @endif><x-icon :name="$icon" /><span>{{ $label }}</span></a>
-            @endforeach
-        </div></nav>
-        <div class="sidebar-bottom"><div class="workspace-security"><x-icon name="shield" /><div><strong>Espacio de trabajo</strong><small>{{ \App\Models\User::ROLES[auth()->user()->role] ?? auth()->user()->role }}</small></div></div><a class="website-link" href="{{ route('home') }}">Volver a farmasoma.com.mx <span aria-hidden="true">↗</span></a></div>
-    </aside>
+    @include('partials.operations-navigation-data')
     <section class="sas-page">
         <header class="sas-topbar">
             <div class="topbar-title-group"><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="marketing-sidebar"><x-icon name="menu" /></button><div><span class="sas-eyebrow">{{ $preferences['workspace_name']??'Central de marketing' }}</span><h1>@yield('title','Panel general')</h1></div></div>

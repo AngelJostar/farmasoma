@@ -17,6 +17,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Middleware\ActiveAccount;
 use Illuminate\Support\Facades\Route;
 
+require __DIR__.'/sas.php';
+
 Route::view('/', 'home')->name('home');
 Route::view('/aviso-de-privacidad', 'privacy')->name('privacy');
 Route::redirect('/privacidad.html', '/aviso-de-privacidad');
@@ -27,7 +29,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/', [SessionController::class, 'store'])->name('login.store');
 });
 Route::post('/logout', [SessionController::class, 'destroy'])->middleware('auth')->name('logout');
-Route::middleware(['auth', ActiveAccount::class])->prefix('marketing')->name('marketing.')->group(function () {
+Route::middleware(['auth', ActiveAccount::class, \App\Http\Middleware\MarketingAccess::class])->prefix('marketing')->name('marketing.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('companies', CompanyController::class)->except(['show', 'destroy']);
     Route::patch('companies/{company}/status', [CompanyController::class, 'toggle'])->name('companies.toggle');

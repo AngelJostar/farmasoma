@@ -11,8 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->redirectGuestsTo(fn () => route('home', ['login' => 1]));
         $middleware->trimStrings(except: ['instructions']);
-        $middleware->redirectUsersTo(fn () => route('marketing.dashboard'));
+        $middleware->redirectUsersTo(fn () => route(auth()->user()?->canAccessMarketing() ? 'marketing.dashboard' : 'dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'meta_access_token']);
+        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'meta_access_token', 'rtsp_password']);
     })->create();

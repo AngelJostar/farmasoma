@@ -28,6 +28,7 @@ class CompanyAttentionModeTest extends TestCase
         Queue::fake();
         config([
             'ai.api_key' => 'sk-test-not-real',
+            'whatsapp.app_id' => 'test-app', 'whatsapp.verify_token' => 'test-verify',
             'whatsapp.access_token' => 'test-token', 'whatsapp.app_secret' => 'test-secret',
             'whatsapp.phone_number_id' => '123456', 'whatsapp.waba_id' => '987654',
             'whatsapp.company_key' => 'farmasoma', 'whatsapp.default_campaign_key' => null,

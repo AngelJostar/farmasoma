@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        RateLimiter::for('supply-receipt-pin', fn (Request $request) => [
+            Limit::perMinute(5)->by('token:'.hash('sha256', (string) $request->route('token'))),
+            Limit::perMinute(20)->by('ip:'.$request->ip()),
+        ]);
     }
 }

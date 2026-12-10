@@ -13,7 +13,9 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 Abrir http://127.0.0.1:8000. El directorio público de Apache/Nginx debe apuntar a `public/`.
 
-El proyecto no necesita Node, npm, un servidor JavaScript ni una compilación de Vite para funcionar. JavaScript se limita al menú móvil, diálogos, carrusel, búsqueda de canales y campos dependientes. Los formularios guardan por rutas Laravel con CSRF y validación del servidor.
+La integración de Gestión Empresarial incorpora los módulos de SAS al diseño y navegación de Farmasoma. Para preparar los recursos de un checkout nuevo, ejecuta `npm ci` y `npm run build`; los archivos de `public/build` no se guardan en Git. Laravel sirve la aplicación y no requiere un servidor Node en producción.
+
+Consulta la [guía de integración y despliegue](docs/integracion-gestion-empresarial.md) para instalar dependencias, aplicar las migraciones y conocer los módulos que aún conservan sus datos en el navegador.
 
 ## Datos y acceso
 

@@ -34,6 +34,7 @@ class InteractiveQuestionsTest extends TestCase
         $this->travelTo(now()->setDate(2026, 10, 27)->setTime(12, 0));
         Http::preventStrayRequests();
         config(['ai.api_key' => 'sk-fake-test', 'ai.model' => 'gpt-5.4-mini',
+            'whatsapp.verify_token' => 'test-verify',
             'whatsapp.phone_number_id' => '123456', 'whatsapp.waba_id' => '987654',
             'whatsapp.company_key' => 'interactive-tests', 'whatsapp.default_campaign_key' => null,
             'whatsapp.access_token' => 'fake-test-token', 'whatsapp.api_version' => 'v26.0']);
